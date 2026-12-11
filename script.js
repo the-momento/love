@@ -12,7 +12,7 @@ const firebaseConfig = {
 const CLOUDINARY_CLOUD_NAME = "r4j878km";
 const CLOUDINARY_UPLOAD_PRESET = "kyniem";
 let activeAdminPin = "";
-const DELETE_WORKER_URL = "https://xoa-anh-kyniem.vanvanchuongchuong.workers.dev";
+const DELETE_WORKER_URL = "https://xoa-anh-kyniem.the-momento.workers.dev";
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
