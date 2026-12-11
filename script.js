@@ -272,8 +272,10 @@ function tickLoveCounter() {
   updateFlipCard('fc-hours', hStr); updateFlipCard('fc-mins', miStr); updateFlipCard('fc-secs', sStr);
 
   const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-  const totalEl = document.getElementById('loveTotalDays');
-  if (totalEl) totalEl.textContent = 'Tổng cộng: ' + totalDays.toLocaleString('vi-VN') + ' ngày bên nhau';
+const totalEl = document.getElementById('loveTotalDays');
+const startDateLabel = start.getDate() + '/' + (start.getMonth() + 1) + '/' + start.getFullYear();
+if (totalEl) totalEl.textContent = 'Tổng cộng ' + totalDays.toLocaleString('vi-VN') + ' ngày kể từ ' + startDateLabel;
+
   const miniText = document.getElementById('miniClockText');
   if (miniText) miniText.textContent = yStr + ' năm · ' + moStr + ' tháng · ' + dStr + ' ngày · ' + hStr + ':' + miStr + ':' + sStr;
 }
@@ -401,6 +403,27 @@ document.getElementById('lbNextBtn').addEventListener('click', () => {
 
 
 
+let currentBgImageUrl = '';
+let currentBgPublicId = '';
+let currentBgOpacity = 25;
+
+function applyCustomBackground(url, opacityPercent) {
+  const bgLayer = document.getElementById('custom-bg-layer');
+  currentBgImageUrl = url || '';
+  currentBgOpacity = (opacityPercent !== undefined && opacityPercent !== null) ? Number(opacityPercent) : 25;
+
+  if (bgLayer) {
+    if (currentBgImageUrl) {
+      bgLayer.style.backgroundImage = "url('" + currentBgImageUrl + "')";
+      document.body.classList.add('has-custom-bg');
+    } else {
+      bgLayer.style.backgroundImage = 'none';
+      document.body.classList.remove('has-custom-bg');
+    }
+    bgLayer.style.opacity = (currentBgOpacity / 100).toFixed(2);
+  }
+}
+
 if (roomRef) {
   roomRef.onSnapshot((doc) => {
     if (!doc.exists) {
@@ -418,7 +441,10 @@ if (roomRef) {
       bgMusic.src = currentMusicUrl;
       if (wasPlaying) playBackgroundMusic();
     }
+    currentBgPublicId = data.bgPublicId || '';
+    applyCustomBackground(data.bgImage, data.bgOpacity);
   });
+
 
   let sortDirection = 'asc'; // 'asc': Cũ nhất -> Mới nhất | 'desc': Mới nhất -> Cũ nhất
   let cachedDocs = new Array();
@@ -499,34 +525,95 @@ if (roomRef) {
       actions.appendChild(delBtn);
       card.appendChild(actions);
 
-      if (Array.isArray(item.media) && item.media.length > 0) {
-        const gridWrap = document.createElement('div');
-        gridWrap.style.position = 'relative';
-        const grid = document.createElement('div');
-        grid.className = 'memory-media-grid' + (item.media.length > 1 ? ' multi' : '');
-        item.media.forEach((m, idx) => {
-          if (m.type === 'video') {
-            const video = document.createElement('video');
-            video.src = m.url; video.controls = true; video.playsInline = true; video.preload = 'metadata';
-            grid.appendChild(video);
-          } else {
-            const img = document.createElement('img');
-            img.src = m.url; img.alt = item.title || 'Kỷ niệm'; img.loading = 'lazy'; img.style.cursor = 'zoom-in';
-            img.addEventListener('click', () => openMediaLightbox(item.media, item.title, idx));
-            grid.appendChild(img);
-          }
-        });
-        gridWrap.appendChild(grid);
-        if (item.media.length > 1) {
-          const badge = document.createElement('div');
-          badge.className = 'media-count-badge';
-          badge.textContent = '1/' + item.media.length + ' · Bấm xem lướt';
-          badge.style.pointerEvents = 'auto'; badge.style.cursor = 'pointer';
-          badge.addEventListener('click', () => openMediaLightbox(item.media, item.title, 0));
-          gridWrap.appendChild(badge);
+             if (Array.isArray(item.media) && item.media.length > 0) {
+            if (item.media.length === 1) {
+                const gridWrap = document.createElement('div');
+                gridWrap.style.position = 'relative';
+                const grid = document.createElement('div');
+                grid.className = 'memory-media-grid';
+                const m = item.media[0];
+                if (m.type === 'video') {
+                    const video = document.createElement('video');
+                    video.src = m.url; video.controls = true; video.playsInline = true; video.preload = 'metadata';
+                    grid.appendChild(video);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = m.url; img.alt = item.title || 'Kỷ niệm'; img.loading = 'lazy'; img.style.cursor = 'zoom-in';
+                    img.addEventListener('click', () => openMediaLightbox(item.media, item.title, 0));
+                    grid.appendChild(img);
+                }
+                gridWrap.appendChild(grid);
+                card.appendChild(gridWrap);
+            } else {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'story-carousel-wrapper';
+
+                const prevBtn = document.createElement('button');
+                prevBtn.type = 'button';
+                prevBtn.className = 'story-nav-btn prev';
+                prevBtn.innerHTML = '&#8249;';
+
+                const nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
+                nextBtn.className = 'story-nav-btn next';
+                nextBtn.innerHTML = '&#8250;';
+
+                const track = document.createElement('div');
+                track.className = 'story-track';
+
+                item.media.forEach((m, idx) => {
+                    const storyCard = document.createElement('div');
+                    storyCard.className = 'story-card';
+
+                    const badge = document.createElement('span');
+                    badge.className = 'story-badge';
+                    badge.textContent = `${idx + 1}/${item.media.length}`;
+                    storyCard.appendChild(badge);
+
+                    if (m.type === 'video' || /\.(mp4|webm|mov)$/i.test(m.url)) {
+                        const video = document.createElement('video');
+                        video.src = m.url;
+                        video.muted = true;
+                        video.playsInline = true;
+                        video.preload = 'metadata';
+                        storyCard.appendChild(video);
+                    } else {
+                        const img = document.createElement('img');
+                        img.src = m.url;
+                        img.alt = item.title || 'Kỷ niệm';
+                        img.loading = 'lazy';
+                        storyCard.appendChild(img);
+                    }
+
+                    const cap = document.createElement('div');
+                    cap.className = 'story-caption';
+                    const noteText = m.note || m.caption || '';
+                    if (noteText) {
+                    cap.textContent = noteText;
+                    storyCard.appendChild(cap);
+                    }
+
+
+                    storyCard.addEventListener('click', () => openMediaLightbox(item.media, item.title, idx));
+                    track.appendChild(storyCard);
+                });
+
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    track.scrollBy({ left: -320, behavior: 'smooth' });
+                });
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    track.scrollBy({ left: 320, behavior: 'smooth' });
+                });
+
+                wrapper.appendChild(prevBtn);
+                wrapper.appendChild(track);
+                wrapper.appendChild(nextBtn);
+                card.appendChild(wrapper);
+            }
         }
-        card.appendChild(gridWrap);
-      }
+
 
       if (item.title) {
         const caption = document.createElement('p');
@@ -570,6 +657,8 @@ if (roomRef) {
         '<button type="button" class="modal-tab active" data-tab="post">+ Thêm bài</button>' +
         '<button type="button" class="modal-tab" data-tab="music">♫ Đổi nhạc</button>' +
         '<button type="button" class="modal-tab" data-tab="date">⏱ Mốc ngày</button>' +
+        '<button type="button" class="modal-tab" data-tab="bg">🖼️ Ảnh nền</button>' +
+
       '</div>' +
       '<form id="tab-post" class="tab-content">' +
         '<div class="form-group"><label>Ngày của mốc kỷ niệm</label><input type="date" id="postMilestoneDateInput" required /></div>' +
@@ -592,6 +681,20 @@ if (roomRef) {
         '<div class="form-group remember-group"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;"><input type="checkbox" class="remember-pin-chk" style="width:auto;" checked /> Chỉ nhập mật khẩu 1 lần trong phiên này</label></div>' +
         '<button type="submit" class="submit-btn" id="dateSubmitBtn">Lưu mốc thời gian chung</button>' +
       '</form>' +
+          '<form id="tab-bg" class="tab-content" style="display:none;">' +
+        '<div class="form-group"><label>Chọn ảnh nền mới (≤10MB, bỏ trống nếu chỉ chỉnh độ mờ)</label><input type="file" id="bgFileInput" accept="image/*" /></div>' +
+        '<div class="form-group">' +
+          '<label style="display:flex;justify-content:space-between;"><span>Độ rõ ảnh nền (xem trực tiếp)</span><strong id="bgOpacityLabel">25%</strong></label>' +
+          '<input type="range" id="bgOpacitySlider" min="0" max="100" value="25" style="width:100%;cursor:pointer;accent-color:var(--th-accent);" />' +
+        '</div>' +
+        '<div class="form-group pin-group"><label>Mật khẩu quản trị</label><input type="password" id="bgPinInput" placeholder="Nhập mật khẩu..." /></div>' +
+        '<div class="form-group remember-group"><label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;"><input type="checkbox" class="remember-pin-chk" style="width:auto;" checked /> Chỉ nhập mật khẩu 1 lần trong phiên này</label></div>' +
+        '<div style="display:flex;gap:8px;">' +
+          '<button type="submit" class="submit-btn" id="bgSubmitBtn" style="flex:1;">Lưu ảnh nền</button>' +
+          '<button type="button" class="submit-btn" id="bgRemoveBtn" style="flex:0 0 auto;background:#9e4747;">Gỡ nền</button>' +
+        '</div>' +
+      '</form>' +
+
       '<div class="status-msg" id="modalStatusMsg"></div>' +
     '</div>';
   document.body.appendChild(backdrop);
@@ -635,25 +738,108 @@ if (roomRef) {
     const file = this.files[0];
     if (file && file.size / (1024 * 1024) > MAX_VIDEO_AUDIO_MB) { statusMsg.textContent = '⚠️ File nhạc nặng vượt quá 100MB!'; this.value = ''; }
   });
+    const bgFileInputEl = document.getElementById('bgFileInput');
+  const bgOpacitySliderEl = document.getElementById('bgOpacitySlider');
+  const bgOpacityLabelEl = document.getElementById('bgOpacityLabel');
+
+  bgFileInputEl.addEventListener('change', function () {
+    statusMsg.textContent = '';
+    const file = this.files[0];
+    if (!file) return;
+    if (file.size / (1024 * 1024) > MAX_IMAGE_MB) {
+      statusMsg.textContent = '⚠️ Ảnh nền nặng vượt quá 10MB!';
+      this.value = '';
+      return;
+    }
+    const previewUrl = URL.createObjectURL(file);
+    const bgLayer = document.getElementById('custom-bg-layer');
+    if (bgLayer) {
+      bgLayer.style.backgroundImage = "url('" + previewUrl + "')";
+      document.body.classList.add('has-custom-bg');
+    }
+  });
+
+  bgOpacitySliderEl.addEventListener('input', function () {
+    const val = Number(this.value);
+    bgOpacityLabelEl.textContent = val + '%';
+    const bgLayer = document.getElementById('custom-bg-layer');
+    if (bgLayer) bgLayer.style.opacity = (val / 100).toFixed(2);
+  });
+
   fab.addEventListener('click', () => {
     statusMsg.textContent = '';
     syncPinUI();
     document.getElementById('postMilestoneDateInput').value = new Date().toISOString().slice(0, 10);
     document.getElementById('globalDateInput').value = currentStartDateStr;
+    bgFileInputEl.value = '';
+    bgOpacitySliderEl.value = currentBgOpacity;
+    bgOpacityLabelEl.textContent = currentBgOpacity + '%';
     backdrop.classList.add('open');
   });
 
-  document.getElementById('closeModalBtn').addEventListener('click', () => backdrop.classList.remove('open'));
-  backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+    let isMouseDownOnBackdrop = false;
+  backdrop.addEventListener('mousedown', (e) => {
+    isMouseDownOnBackdrop = (e.target === backdrop);
+  });
+  backdrop.addEventListener('mouseup', (e) => {
+    if (isMouseDownOnBackdrop && e.target === backdrop) {
+      applyCustomBackground(currentBgImageUrl, currentBgOpacity);
+      backdrop.classList.remove('open');
+    }
+    isMouseDownOnBackdrop = false;
+  });
+
+  document.getElementById('closeModalBtn').addEventListener('click', () => {
+    applyCustomBackground(currentBgImageUrl, currentBgOpacity);
+    backdrop.classList.remove('open');
+  });
+
+      const modalBoxEl = backdrop.querySelector('.modal-box');
+
+  function activateTabSmooth(targetTabName, animateHeight = true) {
+    const targetForm = document.getElementById('tab-' + targetTabName);
+    if (!targetForm) return;
+
+    const startHeight = modalBoxEl ? modalBoxEl.getBoundingClientRect().height : 0;
+
+    backdrop.querySelectorAll('.tab-content').forEach((c) => {
+      c.style.display = 'none';
+      c.classList.remove('tab-active');
+    });
+
+    targetForm.style.display = 'block';
+
+    if (animateHeight && modalBoxEl && startHeight > 0) {
+      modalBoxEl.style.height = 'auto';
+      const endHeight = modalBoxEl.getBoundingClientRect().height;
+      modalBoxEl.style.height = startHeight + 'px';
+      modalBoxEl.offsetHeight;
+      modalBoxEl.style.height = endHeight + 'px';
+
+      clearTimeout(modalBoxEl._heightTimer);
+      modalBoxEl._heightTimer = setTimeout(() => {
+        modalBoxEl.style.height = 'auto';
+      }, 430);
+    }
+
+    requestAnimationFrame(() => {
+      targetForm.classList.add('tab-active');
+    });
+  }
+
+
+  document.getElementById('tab-post').classList.add('tab-active');
+
   backdrop.querySelectorAll('.modal-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
+      if (tab.classList.contains('active')) return;
       backdrop.querySelectorAll('.modal-tab').forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
       statusMsg.textContent = '';
-      backdrop.querySelectorAll('.tab-content').forEach((c) => (c.style.display = 'none'));
-      document.getElementById('tab-' + tab.dataset.tab).style.display = 'block';
+      activateTabSmooth(tab.dataset.tab, true);
     });
   });
+
 
   async function uploadToCloudinary(file) {
     const formData = new FormData();
@@ -727,6 +913,66 @@ if (roomRef) {
       setTimeout(() => backdrop.classList.remove('open'), 800);
     } catch (err) { statusMsg.textContent = '❌ Lỗi lưu ngày: ' + err.message; } finally { btn.disabled = false; }
   });
+    document.getElementById('tab-bg').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!checkAdminPin(document.getElementById('bgPinInput').value)) { statusMsg.textContent = '❌ Sai mật khẩu rồi!'; return; }
+    const file = bgFileInputEl.files[0];
+    const newOpacity = Number(bgOpacitySliderEl.value);
+    const btn = document.getElementById('bgSubmitBtn');
+    if (!file && !currentBgImageUrl) {
+      statusMsg.textContent = '⚠️ Vui lòng chọn một tấm ảnh nền trước!';
+      return;
+    }
+    try {
+      btn.disabled = true;
+      let finalBgUrl = currentBgImageUrl;
+      let finalPublicId = currentBgPublicId;
+
+      if (file) {
+        statusMsg.textContent = '⏳ Đang tải ảnh nền lên...';
+        const uploaded = await uploadToCloudinary(file);
+        if (currentBgPublicId) {
+          const pin = sessionStorage.getItem(pinValSessionKey) || activeAdminPin;
+          fetch(DELETE_WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin: pin, items: [{ publicId: currentBgPublicId, type: 'image' }], roomId: currentRoomId })
+          }).catch(() => {});
+        }
+        finalBgUrl = uploaded.url;
+        finalPublicId = uploaded.publicId;
+      }
+
+      await roomRef.set({ bgImage: finalBgUrl, bgPublicId: finalPublicId, bgOpacity: newOpacity }, { merge: true });
+      handlePinSuccess(e.target);
+      bgFileInputEl.value = '';
+      statusMsg.textContent = '✅ Đã lưu ảnh nền & độ mờ!';
+      setTimeout(() => backdrop.classList.remove('open'), 800);
+    } catch (err) { statusMsg.textContent = '❌ Lỗi lưu ảnh nền: ' + err.message; } finally { btn.disabled = false; }
+  });
+
+  document.getElementById('bgRemoveBtn').addEventListener('click', async () => {
+    if (!checkAdminPin(document.getElementById('bgPinInput').value)) { statusMsg.textContent = '❌ Sai mật khẩu rồi!'; return; }
+    const rmBtn = document.getElementById('bgRemoveBtn');
+    try {
+      rmBtn.disabled = true;
+      statusMsg.textContent = '⏳ Đang gỡ ảnh nền...';
+      if (currentBgPublicId) {
+        const pin = sessionStorage.getItem(pinValSessionKey) || activeAdminPin;
+        await fetch(DELETE_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: pin, items: [{ publicId: currentBgPublicId, type: 'image' }], roomId: currentRoomId })
+        }).catch(() => {});
+      }
+      await roomRef.set({ bgImage: '', bgPublicId: '', bgOpacity: 25 }, { merge: true });
+      handlePinSuccess(document.getElementById('tab-bg'));
+      bgFileInputEl.value = '';
+      statusMsg.textContent = '✅ Đã gỡ bỏ ảnh nền!';
+      setTimeout(() => backdrop.classList.remove('open'), 800);
+    } catch (err) { statusMsg.textContent = '❌ Lỗi gỡ nền: ' + err.message; } finally { rmBtn.disabled = false; }
+  });
+
   const editBackdrop = document.createElement('div');
   editBackdrop.className = 'modal-backdrop';
   editBackdrop.innerHTML =
@@ -749,7 +995,17 @@ if (roomRef) {
   let removedCloudItems = new Array();
 
   document.getElementById('closeEditModalBtn').addEventListener('click', () => editBackdrop.classList.remove('open'));
-  editBackdrop.addEventListener('click', (e) => { if (e.target === editBackdrop) editBackdrop.classList.remove('open'); });
+    let isMouseDownOnEditBackdrop = false;
+  editBackdrop.addEventListener('mousedown', (e) => {
+    isMouseDownOnEditBackdrop = (e.target === editBackdrop);
+  });
+  editBackdrop.addEventListener('mouseup', (e) => {
+    if (isMouseDownOnEditBackdrop && e.target === editBackdrop) {
+      editBackdrop.classList.remove('open');
+    }
+    isMouseDownOnEditBackdrop = false;
+  });
+
 
   function renderEditMediaList() {
     const listEl = document.getElementById('editExistingMediaList');

@@ -6,15 +6,13 @@
   <title>Little Moments, Bigger Love.</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <!-- Tải font chữ Google Fonts an toàn -->
   <script>
     (function() {
       var fontHost = ['fonts', 'googleapis', 'com'].join('.');
-      var fontPath = '/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap';
+      var fontPath = '/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&display=swap';
+
       var link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = 'https://' + fontHost + fontPath;
@@ -23,6 +21,7 @@
   </script>
 </head>
 <body>
+  <div id="custom-bg-layer"></div>
   <!-- Trang bìa khóa cuộn phong cách tối giản -->
   <section class="cover" id="cover">
     <div class="cover-rings" aria-hidden="true"></div>
@@ -40,7 +39,7 @@
 
   <!-- Thanh tiêu đề cố định -->
   <header class="topbar" id="topbar">
-    <div class="topbar-names">Huỳnh Văn Chương <span>♥</span> Võ Thị Hằng</div>
+    <div class="topbar-names">Anh <span>♥</span> Em</div>
     <button type="button" class="music-btn" id="musicButton" aria-label="Bật nhạc">🔇</button>
   </header>
 
