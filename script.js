@@ -23,6 +23,26 @@ let currentRoomId = (urlParams.get('id') || '').trim();
 const roomRef = currentRoomId ? db.collection('rooms').doc(currentRoomId) : null;
 const memoriesCol = roomRef ? roomRef.collection('memories') : null;
 
+// === CẤU HÌNH 3 LỚP ĐA MẪU (PURPOSE / TIER / SKIN) ===
+let currentRoomConfig = {
+  purpose: 'love',   // 'love' | 'friends' | 'family'
+  tier: 'basic',     // 'basic' | 'married' | 'baby'
+  skin: 'minimal'    // 'minimal' | 'vibrant' | 'polaroid'
+};
+
+function applyRoomConfig(rawData = {}) {
+  currentRoomConfig = {
+    purpose: ['love', 'friends', 'family'].includes(rawData.purpose) ? rawData.purpose : 'love',
+    tier: ['basic', 'married', 'baby'].includes(rawData.tier) ? rawData.tier : 'basic',
+    skin: ['minimal', 'vibrant', 'polaroid'].includes(rawData.skin) ? rawData.skin : 'minimal'
+  };
+  document.body.setAttribute('data-purpose', currentRoomConfig.purpose);
+  document.body.setAttribute('data-tier', currentRoomConfig.tier);
+  document.body.setAttribute('data-skin', currentRoomConfig.skin);
+}
+applyRoomConfig();
+
+
 function createRoomSlug(n1, n2) {
   const clean = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const rand = Math.random().toString(36).substring(2, 6);
@@ -65,17 +85,66 @@ function toggleMusic() {
   }
 }
 
+const PURPOSE_TEMPLATES = {
+  love: {
+    icon: '♥',
+    eyebrow: 'GÓC NHỎ KỶ NIỆM',
+    coverTitle: 'Little Moments,<br><em>Bigger Love.</em>',
+    coverTag: 'DÀNH RIÊNG CHO HAI ĐỨA MÌNH',
+    heroEyebrow: 'OUR LITTLE STORY',
+    heroTitle: 'Vài <em>kỷ niệm</em> của hai đứa nhóc',
+    ending: 'Vẫn còn rất nhiều chương đẹp phía trước... ♥'
+  },
+  friends: {
+    icon: '✦',
+    eyebrow: 'GÓC THANH XUÂN & LƯU BÚT',
+    coverTitle: 'Good Times,<br><em>Crazy Friends.</em>',
+    coverTag: 'LƯU GIỮ THANH XUÂN CÙNG NHAU',
+    heroEyebrow: 'OUR FRIENDSHIP ARCHIVE',
+    heroTitle: 'Những <em>khoảnh khắc</em> không thể quên',
+    ending: 'Thanh xuân rực rỡ nhất là khi có nhau... ✦'
+  },
+  family: {
+    icon: '⌂',
+    eyebrow: 'NHẬT KÝ TỔ ẤM NHỎ',
+    coverTitle: 'Our Home,<br><em>Our Little World.</em>',
+    coverTag: 'HÀNH TRÌNH YÊU THƯƠNG CỦA GIA ĐÌNH',
+    heroEyebrow: 'OUR FAMILY CHRONICLE',
+    heroTitle: 'Từng <em>dấu chân</em> lớn khôn mỗi ngày',
+    ending: 'Gia đình là nơi bình yên nhất để trở về... ⌂'
+  }
+};
+
+function applyPurposeTexts() {
+  const p = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig.purpose) || 'love';
+
+  const tpl = PURPOSE_TEMPLATES[p] || PURPOSE_TEMPLATES.love;
+  const setHtml = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
+  const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
+  setText('.eyebrow', tpl.eyebrow);
+  setHtml('.cover-title', tpl.coverTitle);
+  setText('.cover-footer-tag', tpl.coverTag);
+  setText('.hero-eyebrow', tpl.heroEyebrow);
+  setHtml('.memories-title', tpl.heroTitle);
+  setText('.ending', tpl.ending);
+}
+
 function applyCoupleNames(name1, name2) {
+  applyPurposeTexts();
+  const p = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig.purpose) || 'love';
+
+  const tpl = PURPOSE_TEMPLATES[p] || PURPOSE_TEMPLATES.love;
   const topbarNamesEl = document.querySelector('.topbar-names');
   if (topbarNamesEl && name1 && name2) {
     topbarNamesEl.innerHTML = '';
     topbarNamesEl.appendChild(document.createTextNode(name1 + ' '));
-    const heart = document.createElement('span');
-    heart.textContent = '♥';
-    topbarNamesEl.appendChild(heart);
+    const iconSpan = document.createElement('span');
+    iconSpan.textContent = tpl.icon;
+    topbarNamesEl.appendChild(iconSpan);
     topbarNamesEl.appendChild(document.createTextNode(' ' + name2));
   }
 }
+
 
 function enterStoryScreen() {
   cover.classList.add('opened');
@@ -94,13 +163,23 @@ const setupBox = document.createElement('div');
 setupBox.className = 'modal-box setup-modal-box';
 setupBox.innerHTML =
   '<div class="modal-header" style="justify-content:center;position:relative;margin-bottom:2px;">' +
-    '<h3 style="font-size:20px;color:var(--th-accent);">Khởi tạo kỷ niệm ♥</h3>' +
-    '<button type="button" class="modal-close" id="closeSetupBtn" style="position:absolute;right:0;">✕</button>' +
+    '<h3 style="font-size:20px;color:var(--th-accent);" id="setupModalTitle">Khởi tạo kỷ niệm ♥</h3>' +
+    '<button type="button" class="modal-close" id="closeSetupBtn" style="position:absolute;right:0;">X</button>' +
   '</div>' +
-  '<p class="setup-subtitle">Dành riêng cho hai người. Đường link và mật khẩu sẽ được khóa bảo mật ngay sau khi tạo.</p>' +
+  '<p class="setup-subtitle" id="setupModalSub">Chọn mục đích không gian lưu trữ của bạn:</p>' +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;" id="purposePicker">' +
+    '<button type="button" class="purpose-opt active" data-val="love" style="padding:8px 4px;border-radius:10px;border:1.5px solid var(--th-accent);background:var(--th-soft);color:var(--th-accent);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">♥ Tình yêu</button>' +
+    '<button type="button" class="purpose-opt" data-val="friends" style="padding:8px 4px;border-radius:10px;border:1px solid var(--th-border);background:var(--th-card);color:var(--th-text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">✦ Bạn bè</button>' +
+    '<button type="button" class="purpose-opt" data-val="family" style="padding:8px 4px;border-radius:10px;border:1px solid var(--th-border);background:var(--th-card);color:var(--th-text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">⌂ Gia đình</button>' +
+  '</div>' +
+  '<div id="familySubPicker" style="display:none;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:14px;padding:6px;border-radius:10px;background:var(--th-soft);border:1px dashed var(--th-border);">' +
+    '<button type="button" class="fam-sub-opt active" data-tier="married" style="padding:6px 4px;border-radius:8px;border:1.5px solid var(--th-accent);background:var(--th-card);color:var(--th-accent);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">⌂ Tổ ấm nhỏ</button>' +
+    '<button type="button" class="fam-sub-opt" data-tier="baby" style="padding:6px 4px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--th-text);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">🍼 Nhật ký Bé</button>' +
+    '<button type="button" class="fam-sub-opt" data-tier="extended" style="padding:6px 4px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--th-text);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">❖ Đại gia đình</button>' +
+  '</div>' +
   '<form id="setupCoupleForm">' +
-    '<div class="form-group"><label>Tên của bạn</label><input type="text" id="setupName1" placeholder="Ví dụ: Minh Anh" required /></div>' +
-    '<div class="form-group"><label>Tên người ấy</label><input type="text" id="setupName2" placeholder="Ví dụ: Hoàng Nam" required /></div>' +
+    '<div class="form-group"><label id="setupLabel1">Tên của bạn</label><input type="text" id="setupName1" placeholder="Ví dụ: Minh Anh" required /></div>' +
+    '<div class="form-group"><label id="setupLabel2">Tên người ấy</label><input type="text" id="setupName2" placeholder="Ví dụ: Hoàng Nam" required /></div>' +
     '<div class="form-group"><label>Mật khẩu quản trị riêng</label><input type="password" id="setupPinInput" placeholder="Dùng để thêm/xóa bài, đổi nhạc & ngày..." required /></div>' +
     '<button type="submit" class="submit-btn" id="setupSubmitBtn">Tạo không gian kỷ niệm</button>' +
   '</form>' +
@@ -109,8 +188,79 @@ setupBox.innerHTML =
 setupBackdrop.appendChild(setupBox);
 document.body.appendChild(setupBackdrop);
 
+function updateSetupFormByMode() {
+  const val = currentRoomConfig.purpose;
+  const tierVal = currentRoomConfig.tier;
+  const l1 = document.getElementById('setupLabel1'), i1 = document.getElementById('setupName1');
+  const l2 = document.getElementById('setupLabel2'), i2 = document.getElementById('setupName2');
+  const title = document.getElementById('setupModalTitle');
+  const famBox = document.getElementById('familySubPicker');
+
+  famBox.style.display = (val === 'family') ? 'grid' : 'none';
+
+  if (val === 'family') {
+    if (tierVal === 'baby') {
+      title.textContent = 'Khởi tạo Nhật ký của Bé 🍼';
+      l1.textContent = 'Tên Bé (hoặc Biệt danh)'; i1.placeholder = 'Ví dụ: Bé Bắp (Minh Khôi)';
+      l2.textContent = 'Bố Mẹ / Gia đình'; i2.placeholder = 'Ví dụ: Bố Nam & Mẹ Lan';
+    } else if (tierVal === 'extended') {
+      title.textContent = 'Khởi tạo Đại gia đình ❖';
+      l1.textContent = 'Tên Gia đình / Dòng họ'; i1.placeholder = 'Ví dụ: Đại Gia Đình Nội Ngoại';
+      l2.textContent = 'Thế hệ / Kỷ niệm'; i2.placeholder = 'Ví dụ: Sum Họp Yêu Thương';
+    } else {
+      title.textContent = 'Khởi tạo Tổ ấm Gia đình ⌂';
+      l1.textContent = 'Tên Chồng / Bố'; i1.placeholder = 'Ví dụ: Gia Đình Hoàng Nam';
+      l2.textContent = 'Tên Vợ / Tổ ấm'; i2.placeholder = 'Ví dụ: Tổ Ấm Minh Anh';
+    }
+  } else if (val === 'friends') {
+    title.textContent = 'Khởi tạo góc Bạn bè ✦';
+    l1.textContent = 'Tên nhóm / Hội bạn'; i1.placeholder = 'Ví dụ: Hội Bạn Thân 12A1';
+    l2.textContent = 'Niên khóa / Kỷ niệm'; i2.placeholder = 'Ví dụ: Thanh Xuân 2026';
+  } else {
+    title.textContent = 'Khởi tạo kỷ niệm ♥';
+    l1.textContent = 'Tên của bạn'; i1.placeholder = 'Ví dụ: Minh Anh';
+    l2.textContent = 'Tên người ấy'; i2.placeholder = 'Ví dụ: Hoàng Nam';
+  }
+}
+
+document.querySelectorAll('#purposePicker .purpose-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = btn.dataset.val;
+    currentRoomConfig.purpose = val;
+    currentRoomConfig.tier = (val === 'family') ? 'married' : 'basic';
+    document.querySelectorAll('#purposePicker .purpose-opt').forEach(b => {
+      const active = b === btn;
+      b.style.border = active ? '1.5px solid var(--th-accent)' : '1px solid var(--th-border)';
+      b.style.background = active ? 'var(--th-soft)' : 'var(--th-card)';
+      b.style.color = active ? 'var(--th-accent)' : 'var(--th-text)';
+    });
+    document.querySelectorAll('#familySubPicker .fam-sub-opt').forEach((sb, idx) => {
+      const active = idx === 0;
+      sb.style.border = active ? '1.5px solid var(--th-accent)' : '1px solid transparent';
+      sb.style.background = active ? 'var(--th-card)' : 'transparent';
+      sb.style.color = active ? 'var(--th-accent)' : 'var(--th-text)';
+    });
+    updateSetupFormByMode();
+  });
+});
+
+document.querySelectorAll('#familySubPicker .fam-sub-opt').forEach(subBtn => {
+  subBtn.addEventListener('click', () => {
+    currentRoomConfig.tier = subBtn.dataset.tier;
+    document.querySelectorAll('#familySubPicker .fam-sub-opt').forEach(sb => {
+      const active = sb === subBtn;
+      sb.style.border = active ? '1.5px solid var(--th-accent)' : '1px solid transparent';
+      sb.style.background = active ? 'var(--th-card)' : 'transparent';
+      sb.style.color = active ? 'var(--th-accent)' : 'var(--th-text)';
+    });
+    updateSetupFormByMode();
+  });
+});
+
 
 document.getElementById('closeSetupBtn').addEventListener('click', () => setupBackdrop.classList.remove('open'));
+
+
 setupBackdrop.addEventListener('click', (e) => { if (e.target === setupBackdrop) setupBackdrop.classList.remove('open'); });
 
 document.getElementById('setupCoupleForm').addEventListener('submit', async (e) => {
@@ -132,6 +282,9 @@ document.getElementById('setupCoupleForm').addEventListener('submit', async (e) 
       name1: clean1,
       name2: clean2,
       adminPin: cleanPin,
+       purpose: currentRoomConfig.purpose,
+      tier: currentRoomConfig.tier,
+      skin: currentRoomConfig.skin,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     const newUrl = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(newId);
@@ -247,21 +400,27 @@ function updateFlipCard(id, newVal) {
 function pad2(n) { return String(Math.max(0, n)).padStart(2, '0'); }
 
 function tickLoveCounter() {
-  const start = new Date(currentStartDateStr), now = new Date();
-  if (isNaN(start.getTime())) return;
-  let diffMs = Math.max(0, now - start);
+  const targetDate = new Date(currentStartDateStr), now = new Date();
+  if (isNaN(targetDate.getTime())) return;
 
-  let years = now.getFullYear() - start.getFullYear();
-  let months = now.getMonth() - start.getMonth();
-  let days = now.getDate() - start.getDate();
-  let hours = now.getHours() - start.getHours();
-  let mins = now.getMinutes() - start.getMinutes();
-  let secs = now.getSeconds() - start.getSeconds();
+  const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) ? currentRoomConfig : { purpose: 'love', tier: 'basic' };
+
+  const isCountdown = (cfg.purpose === 'friends' && Boolean(window.isCountdownRoom));
+  const d1 = isCountdown ? now : targetDate;
+  const d2 = isCountdown ? targetDate : now;
+  const diffMs = Math.max(0, d2 - d1);
+
+  let years = d2.getFullYear() - d1.getFullYear();
+  let months = d2.getMonth() - d1.getMonth();
+  let days = d2.getDate() - d1.getDate();
+  let hours = d2.getHours() - d1.getHours();
+  let mins = d2.getMinutes() - d1.getMinutes();
+  let secs = d2.getSeconds() - d1.getSeconds();
 
   if (secs < 0) { secs += 60; mins--; }
   if (mins < 0) { mins += 60; hours--; }
   if (hours < 0) { hours += 24; days--; }
-  if (days < 0) { days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); months--; }
+  if (days < 0) { days += new Date(d2.getFullYear(), d2.getMonth(), 0).getDate(); months--; }
   if (months < 0) { months += 12; years--; }
   if (years < 0) { years = months = days = hours = mins = secs = 0; }
 
@@ -271,14 +430,46 @@ function tickLoveCounter() {
   updateFlipCard('fc-years', yStr); updateFlipCard('fc-months', moStr); updateFlipCard('fc-days', dStr);
   updateFlipCard('fc-hours', hStr); updateFlipCard('fc-mins', miStr); updateFlipCard('fc-secs', sStr);
 
+  // Cập nhật tiêu đề & nhãn cột đồng hồ theo Mục đích & Giai đoạn
+  const titleEl = document.querySelector('.love-counter-title, .counter-title');
+  const firstUnitLabel = document.querySelector('.counter-unit:first-child .counter-label');
+  const miniLabelEl = document.querySelector('.mini-sticky-clock .mini-label');
+
+    let headerText = '♥ Chúng mình đã bên nhau ♥';
+  let firstUnitText = 'Năm';
+  let summaryPrefix = 'Tổng cộng ';
+  let summaryMid = ' ngày kể từ ';
+
+  if (cfg.tier === 'baby') {
+    headerText = '⌂ Hành trình lớn khôn của Bé ⌂';
+    firstUnitText = 'Tuổi';
+    summaryPrefix = 'Bé đã chào đời được ';
+    summaryMid = ' ngày kể từ ';
+  } else if (cfg.purpose === 'family' || cfg.tier === 'married') {
+    headerText = '⌂ Tổ ấm bên nhau ⌂';
+    summaryPrefix = 'Gia đình hạnh phúc ';
+    summaryMid = ' ngày kể từ ';
+  } else if (cfg.purpose === 'friends') {
+    headerText = isCountdown ? '✦ Đếm ngược tới sự kiện ✦' : '✦ Thanh xuân bên nhau ✦';
+    summaryPrefix = isCountdown ? 'Còn ' : 'Cùng nhau lưu giữ ';
+    summaryMid = isCountdown ? ' ngày nữa tới ' : ' ngày thanh xuân từ ';
+  }
+
+
+  if (titleEl) titleEl.textContent = headerText;
+  if (firstUnitLabel) firstUnitLabel.textContent = firstUnitText;
+  if (miniLabelEl) miniLabelEl.textContent = headerText;
+
   const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-const totalEl = document.getElementById('loveTotalDays');
-const startDateLabel = start.getDate() + '/' + (start.getMonth() + 1) + '/' + start.getFullYear();
-if (totalEl) totalEl.textContent = 'Tổng cộng ' + totalDays.toLocaleString('vi-VN') + ' ngày kể từ ' + startDateLabel;
+  const totalEl = document.getElementById('loveTotalDays');
+  const dateLabel = targetDate.getDate() + '/' + (targetDate.getMonth() + 1) + '/' + targetDate.getFullYear();
+  if (totalEl) totalEl.textContent = summaryPrefix + totalDays.toLocaleString('vi-VN') + summaryMid + dateLabel;
 
   const miniText = document.getElementById('miniClockText');
-  if (miniText) miniText.textContent = yStr + ' năm · ' + moStr + ' tháng · ' + dStr + ' ngày · ' + hStr + ':' + miStr + ':' + sStr;
+  const unitName = (cfg.tier === 'baby') ? ' tuổi · ' : ' năm · ';
+  if (miniText) miniText.textContent = yStr + unitName + moStr + ' tháng · ' + dStr + ' ngày · ' + hStr + ':' + miStr + ':' + sStr;
 }
+
 
 setInterval(tickLoveCounter, 1000);
 tickLoveCounter();
@@ -406,6 +597,7 @@ document.getElementById('lbNextBtn').addEventListener('click', () => {
 let currentBgImageUrl = '';
 let currentBgPublicId = '';
 let currentBgOpacity = 25;
+let isHighQualityRoom = false;
 
 function applyCustomBackground(url, opacityPercent) {
   const bgLayer = document.getElementById('custom-bg-layer');
@@ -433,6 +625,8 @@ if (roomRef) {
     }
     const data = doc.data();
     if (data.adminPin) activeAdminPin = data.adminPin;
+    isHighQualityRoom = Boolean(data.highQuality);
+    applyRoomConfig(data);
     if (data.name1 && data.name2) applyCoupleNames(data.name1, data.name2);
     if (data.startDate) { currentStartDateStr = data.startDate; tickLoveCounter(); }
     if (data.musicUrl && data.musicUrl !== currentMusicUrl) {
@@ -840,46 +1034,183 @@ if (roomRef) {
     });
   });
 
+    function compressImageFile(file, maxWidth = 1400, quality = 0.82) {
+  return new Promise((resolve) => {
+    if (!file || !file.type.startsWith('image/') || file.type === 'image/gif') {
+      resolve(file);
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+        if (width <= maxWidth && file.size <= 450 * 1024) {
+          resolve(file);
+          return;
+        }
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob((blob) => {
+          if (!blob || blob.size >= file.size) {
+            resolve(file);
+            return;
+          }
+          const newName = file.name.replace(/\.[^.]+$/, '.jpg');
+          resolve(new File([blob], newName, { type: 'image/jpeg', lastModified: Date.now() }));
+        }, 'image/jpeg', quality);
+      };
+      img.onerror = () => resolve(file);
+      img.src = e.target.result;
+    };
+    reader.onerror = () => resolve(file);
+    reader.readAsDataURL(file);
+  });
+}
 
+  
   async function uploadToCloudinary(file) {
     const formData = new FormData();
-    formData.append('file', file);
+    const fileToUpload = isHighQualityRoom ? file : await compressImageFile(file);
+    formData.append('file', fileToUpload);
     formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
     const cloudHost = ['api', 'cloudinary', 'com'].join('.');
     const res = await fetch('https://' + cloudHost + '/v1_1/' + CLOUDINARY_CLOUD_NAME + '/auto/upload', { method: 'POST', body: formData });
     if (!res.ok) throw new Error('Lỗi tải file lên Cloudinary');
     const data = await res.json();
+    
     let finalUrl = data.secure_url;
+    if (!isHighQualityRoom && data.resource_type === 'image' && finalUrl.includes('/upload/')) {
+      finalUrl = finalUrl.replace('/upload/', '/upload/f_auto,q_auto/');
+    }
+
     if (data.resource_type === 'video' && finalUrl.toLowerCase().endsWith('.mov')) finalUrl = finalUrl.replace(/\.mov$/i, '.mp4');
     return { url: finalUrl, publicId: data.public_id, type: data.resource_type === 'video' ? 'video' : 'image' };
   }
 
-  document.getElementById('tab-post').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!checkAdminPin(document.getElementById('postPinInput').value)) { statusMsg.textContent = '❌ Sai mật khẩu rồi!'; return; }
-    const files = document.getElementById('mediaFilesInput').files;
-    const milestoneDate = document.getElementById('postMilestoneDateInput').value;
-    const title = document.getElementById('postTitleInput').value.trim();
-    const noteInputs = notesBox.querySelectorAll('.media-item-note-input');
-    const btn = document.getElementById('postSubmitBtn');
-    if (!files.length) return;
-    try {
-      btn.disabled = true;
-      statusMsg.textContent = '⏳ Đang tải ' + files.length + ' file lên...';
-      const uploadedMedia = [];
-      for (let i = 0; i < files.length; i++) {
-        const up = await uploadToCloudinary(files[i]);
-        up.note = noteInputs[i] ? noteInputs[i].value.trim() : '';
-        uploadedMedia.push(up);
-      }
-      await memoriesCol.add({ milestoneDate: milestoneDate, media: uploadedMedia, title: title, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-      handlePinSuccess(e.target);
-      e.target.reset();
-      notesBox.innerHTML = '';
-      statusMsg.textContent = '✅ Đã đăng kỷ niệm thành công!';
-      setTimeout(() => backdrop.classList.remove('open'), 800);
-    } catch (err) { statusMsg.textContent = '❌ Lỗi: ' + err.message; } finally { btn.disabled = false; }
+ window.allowGuestPost = true;
+if (typeof roomRef !== 'undefined' && roomRef) {
+  roomRef.onSnapshot((doc) => {
+    if (doc.exists) {
+      const d = doc.data();
+      window.allowGuestPost = (d.allowGuestPost !== false);
+      if (typeof syncFriendPostUI === 'function') syncFriendPostUI();
+    }
   });
+}
+
+document.getElementById('tab-post').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const isFriendGuestPost = (currentRoomConfig.purpose === 'friends' && window.allowGuestPost !== false);
+  const pinInputEl = document.getElementById('postPinInput');
+  const isAdminVerified = checkAdminPin(pinInputEl ? pinInputEl.value : '');
+  if (!isFriendGuestPost && !isAdminVerified) { statusMsg.textContent = '❌ Sai mật khẩu rồi!'; return; }
+  const files = document.getElementById('mediaFilesInput').files;
+  const milestoneDate = document.getElementById('postMilestoneDateInput').value;
+  let title = document.getElementById('postTitleInput').value.trim();
+  if (isFriendGuestPost && !isAdminVerified) {
+    title = title ? (title + ' (✦ Lưu bút bạn bè)') : '✦ Lưu bút bạn bè';
+  }
+  const noteInputs = notesBox.querySelectorAll('.media-item-note-input');
+  const btn = document.getElementById('postSubmitBtn');
+  if (!files.length) return;
+  try {
+    btn.disabled = true;
+    statusMsg.textContent = '⏳ Đang tải ' + files.length + ' file lên...';
+    const uploadedMedia = [];
+    for (let i = 0; i < files.length; i++) {
+      const up = await uploadToCloudinary(files[i]);
+      up.note = noteInputs[i] ? noteInputs[i].value.trim() : '';
+      uploadedMedia.push(up);
+    }
+    await memoriesCol.add({
+      milestoneDate: milestoneDate,
+      media: uploadedMedia,
+      title: title,
+      isGuestPost: Boolean(isFriendGuestPost && !isAdminVerified),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    if (isAdminVerified) handlePinSuccess(e.target);
+    e.target.reset();
+    notesBox.innerHTML = '';
+    statusMsg.textContent = isFriendGuestPost && !isAdminVerified ? '✅ Đã gửi lưu bút bạn bè thành công!' : '✅ Đã đăng kỷ niệm thành công!';
+    setTimeout(() => backdrop.classList.remove('open'), 800);
+  } catch (err) { statusMsg.textContent = '❌ Lỗi: ' + err.message; } finally { btn.disabled = false; }
+});
+
+function syncFriendPostUI() {
+  const isFriendsRoom = (currentRoomConfig.purpose === 'friends');
+  const isGuestOpen = (window.allowGuestPost !== false);
+  const postPin = document.getElementById('postPinInput');
+  if (!postPin) return;
+  const group = postPin.closest('.form-group');
+  if (!group) return;
+
+  let ctrlBox = document.getElementById('friendGuestCtrlBox');
+  if (!ctrlBox) {
+    ctrlBox = document.createElement('div');
+    ctrlBox.id = 'friendGuestCtrlBox';
+    ctrlBox.style.cssText = 'margin-bottom:10px;padding:8px 10px;border-radius:10px;background:var(--th-soft);border:1px dashed var(--th-border);font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;';
+    group.parentNode.insertBefore(ctrlBox, group);
+  }
+
+  if (!isFriendsRoom) {
+    ctrlBox.style.display = 'none';
+    group.style.display = '';
+    postPin.required = true;
+    return;
+  }
+
+  ctrlBox.style.display = 'flex';
+  if (isGuestOpen) {
+    group.style.display = 'none';
+    postPin.required = false;
+    ctrlBox.innerHTML =
+      '<span style="color:var(--th-text);">✦ <b>Lưu bút mở:</b> Bạn bè có thể gửi ảnh không cần PIN.</span>' +
+      '<button type="button" id="toggleGuestPostBtn" style="flex-shrink:0;padding:5px 8px;border-radius:8px;border:1px solid var(--th-accent);background:var(--th-card);color:var(--th-accent);font:inherit;font-size:11px;font-weight:600;cursor:pointer;">🔒 Khóa lại</button>';
+  } else {
+    group.style.display = '';
+    postPin.required = true;
+    ctrlBox.innerHTML =
+      '<span style="color:var(--th-text);">🔒 <b>Đang khóa:</b> Chỉ chủ phòng có PIN mới được đăng.</span>' +
+      '<button type="button" id="toggleGuestPostBtn" style="flex-shrink:0;padding:5px 8px;border-radius:8px;border:1px solid var(--th-accent);background:var(--th-accent);color:#fff;font:inherit;font-size:11px;font-weight:600;cursor:pointer;">🔓 Mở cho bạn bè</button>';
+  }
+
+  const toggleBtn = document.getElementById('toggleGuestPostBtn');
+  if (toggleBtn) {
+    toggleBtn.onclick = async () => {
+      let pinVal = sessionStorage.getItem(pinValSessionKey) || postPin.value;
+      if (!checkAdminPin(pinVal)) {
+        pinVal = prompt('Nhập mật khẩu quản trị của chủ phòng để đổi quyền đăng:') || '';
+        if (!checkAdminPin(pinVal)) {
+          statusMsg.textContent = '❌ Sai mật khẩu chủ phòng!';
+          return;
+        }
+        sessionStorage.setItem(pinSessionKey, 'true');
+        sessionStorage.setItem(pinValSessionKey, pinVal);
+      }
+      try {
+        toggleBtn.disabled = true;
+        await roomRef.set({ allowGuestPost: !isGuestOpen }, { merge: true });
+        statusMsg.textContent = !isGuestOpen ? '✅ Đã mở quyền gửi lưu bút cho bạn bè!' : '✅ Đã khóa quyền gửi bài của bạn bè!';
+      } catch (err) {
+        statusMsg.textContent = '❌ Lỗi cập nhật: ' + err.message;
+      } finally {
+        toggleBtn.disabled = false;
+      }
+    };
+  }
+}
+new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, attributeFilter: ['class'] });
+
 
   document.getElementById('tab-music').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1118,18 +1449,71 @@ if (roomRef) {
 
 // === 6. BỘ CHỌN 10 BẢNG MÀU HÀI HÒA ===
 (function initThemeSwitcher() {
-  const THEMES = [
-    { id: 'warm-terracotta', name: 'Đất nung ấm áp', swatch: '#b97867', vars: { '--th-bg': '#f7f1eb', '--th-surface': 'rgba(255,250,245,0.86)', '--th-card-top': '#fffdfb', '--th-card-bot': '#f4ebe4', '--th-text': '#302b28', '--th-muted': '#8d8178', '--th-accent': '#b97867', '--th-border': '#e6dcd3' } },
-    { id: 'blush-rose', name: 'Hồng phấn lãng mạn', swatch: '#c96b82', vars: { '--th-bg': '#fdf6f8', '--th-surface': 'rgba(255,255,255,0.85)', '--th-card-top': '#ffffff', '--th-card-bot': '#f9e8ed', '--th-text': '#422c33', '--th-muted': '#8a6872', '--th-accent': '#c96b82', '--th-border': 'rgba(201,107,130,0.22)' } },
-    { id: 'sage-garden', name: 'Xanh lá xô thơm', swatch: '#5f826b', vars: { '--th-bg': '#f4f7f4', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#ffffff', '--th-card-bot': '#e6ede7', '--th-text': '#2c3830', '--th-muted': '#64756a', '--th-accent': '#5f826b', '--th-border': 'rgba(95,130,107,0.22)' } },
-    { id: 'lavender-mist', name: 'Tím oải hương dịu', swatch: '#7e6ca8', vars: { '--th-bg': '#f7f5fa', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#ffffff', '--th-card-bot': '#ede8f5', '--th-text': '#322b40', '--th-muted': '#6e6582', '--th-accent': '#7e6ca8', '--th-border': 'rgba(126,108,168,0.22)' } },
-    { id: 'ocean-breeze', name: 'Xanh biển tĩnh lặng', swatch: '#4f7c96', vars: { '--th-bg': '#f3f7fa', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#ffffff', '--th-card-bot': '#e3edf4', '--th-text': '#263640', '--th-muted': '#5e7380', '--th-accent': '#4f7c96', '--th-border': 'rgba(79,124,150,0.22)' } },
-    { id: 'honey-cream', name: 'Kem mật ong nắng', swatch: '#b8833e', vars: { '--th-bg': '#fbf8f1', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#fffef9', '--th-card-bot': '#f4ebd9', '--th-text': '#3d3324', '--th-muted': '#7d705c', '--th-accent': '#b8833e', '--th-border': 'rgba(184,131,62,0.24)' } },
-    { id: 'mocha-latte', name: 'Nâu cà phê sữa', swatch: '#8c6249', vars: { '--th-bg': '#f7f3ef', '--th-surface': 'rgba(255,255,255,0.85)', '--th-card-top': '#fcfaf8', '--th-card-bot': '#ebe1d8', '--th-text': '#362921', '--th-muted': '#736055', '--th-accent': '#8c6249', '--th-border': 'rgba(140,98,73,0.24)' } },
-    { id: 'sunset-peach', name: 'Cam đào hoàng hôn', swatch: '#cc7152', vars: { '--th-bg': '#fcf6f2', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#fffdfb', '--th-card-bot': '#f7e6dc', '--th-text': '#402c25', '--th-muted': '#82675d', '--th-accent': '#cc7152', '--th-border': 'rgba(204,113,82,0.23)' } },
-    { id: 'nordic-slate', name: 'Xám xanh Bắc Âu', swatch: '#5c6e7e', vars: { '--th-bg': '#f4f6f8', '--th-surface': 'rgba(255,255,255,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#e5e9ee', '--th-text': '#293038', '--th-muted': '#616b75', '--th-accent': '#5c6e7e', '--th-border': 'rgba(92,110,126,0.22)' } },
-    { id: 'midnight-velvet', name: 'Đêm sao lãng mạn', swatch: '#2b2938', vars: { '--th-bg': '#191822', '--th-surface': 'rgba(36,34,48,0.88)', '--th-card-top': '#2a2838', '--th-card-bot': '#1f1d2b', '--th-text': '#f2eff7', '--th-muted': '#a39eb5', '--th-accent': '#e08a7b', '--th-border': 'rgba(224,138,123,0.25)' } }
+   const THEMES = [
+    { id: 'warm-terracotta', name: 'Đất nung ấm áp', swatch: '#b97867', vars:
+      { '--th-bg': '#f7f1eb', '--th-surface': 'rgba(255,250,245,0.86)', '--th-card-top': '#fffdfb', '--th-card-bot': '#f4ebe4',
+        '--th-text': '#302b28', '--th-muted': '#8d8178', '--th-accent': '#b97867', '--th-border': '#e6dcd3' } },
+    { id: 'blush-rose', name: 'Hồng phấn lãng mạn', swatch: '#c96b82', vars:
+      { '--th-bg': '#fdf6f8', '--th-surface': 'rgba(255,250,252,0.85)', '--th-card-top': '#ffffff', '--th-card-bot': '#f9e8ed',
+        '--th-text': '#422c33', '--th-muted': '#8a6872', '--th-accent': '#c96b82', '--th-border': 'rgba(201,107,130,0.22)' } },
+    { id: 'sage-garden', name: 'Xanh lá xô thơm', swatch: '#5f826b', vars:
+      { '--th-bg': '#f4f7f4', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#ffffff', '--th-card-bot': '#e6ede7',
+        '--th-text': '#2c3830', '--th-muted': '#64756a', '--th-accent': '#5f826b', '--th-border': 'rgba(95,130,107,0.22)' } },
+    { id: 'lavender-mist', name: 'Tím oải hương dịu', swatch: '#7e6ca8', vars:
+      { '--th-bg': '#f7f5fa', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#ffffff', '--th-card-bot': '#ede8f5',
+        '--th-text': '#322b40', '--th-muted': '#6e6582', '--th-accent': '#7e6ca8', '--th-border': 'rgba(126,108,168,0.22)' } },
+    { id: 'ocean-breeze', name: 'Xanh biển tĩnh lặng', swatch: '#4f7c96', vars:
+      { '--th-bg': '#f3f7fa', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#ffffff', '--th-card-bot': '#e3edf4',
+        '--th-text': '#263640', '--th-muted': '#5e7380', '--th-accent': '#4f7c96', '--th-border': 'rgba(79,124,150,0.22)' } },
+    { id: 'honey-cream', name: 'Kem mật ong nắng', swatch: '#b8833e', vars:
+      { '--th-bg': '#fbf8f1', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#fffef9', '--th-card-bot': '#f4ebd9',
+        '--th-text': '#3d3324', '--th-muted': '#7d705c', '--th-accent': '#b8833e', '--th-border': 'rgba(184,131,62,0.24)' } },
+    { id: 'mocha-latte', name: 'Nâu cà phê sữa', swatch: '#8c6249', vars:
+      { '--th-bg': '#f7f3ef', '--th-surface': 'rgba(255,255,255,0.85)', '--th-card-top': '#fcfaf8', '--th-card-bot': '#ebe1d8',
+        '--th-text': '#362921', '--th-muted': '#736055', '--th-accent': '#8c6249', '--th-border': 'rgba(140,98,73,0.24)' } },
+    { id: 'sunset-peach', name: 'Cam đào hoàng hôn', swatch: '#cc7152', vars:
+      { '--th-bg': '#fcf6f2', '--th-surface': 'rgba(255,255,255,0.86)', '--th-card-top': '#fffdfb', '--th-card-bot': '#f7e6dc',
+        '--th-text': '#402c25', '--th-muted': '#82675d', '--th-accent': '#cc7152', '--th-border': 'rgba(204,113,82,0.23)' } },
+    { id: 'nordic-slate', name: 'Xám xanh Bắc Âu', swatch: '#5c6e7e', vars:
+      { '--th-bg': '#f4f6f8', '--th-surface': 'rgba(255,255,255,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#e5e9ee',
+        '--th-text': '#293038', '--th-muted': '#616b75', '--th-accent': '#5c6e7e', '--th-border': 'rgba(92,110,126,0.22)' } },
+    { id: 'midnight-velvet', name: 'Đêm sao lãng mạn', swatch: '#2b2938', vars:
+      { '--th-bg': '#191822', '--th-surface': 'rgba(36,34,48,0.88)', '--th-card-top': '#2a2838', '--th-card-bot': '#1f1d2b',
+        '--th-text': '#f2eff7', '--th-muted': '#a39eb5', '--th-accent': '#e08a7b', '--th-border': 'rgba(224,138,123,0.25)' } },
+
+    /* --- 10 MÀU MỞ RỘNG (MÀU 11 ĐẾN MÀU 20) --- */
+    { id: 'ruby-wine', name: 'Đỏ rượu vang nồng nàn', swatch: '#9e2a3b', vars:
+      { '--th-bg': '#fbf4f5', '--th-surface': 'rgba(255,248,249,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#f5e1e4',
+        '--th-text': '#381c21', '--th-muted': '#805960', '--th-accent': '#9e2a3b', '--th-border': 'rgba(158,42,59,0.22)' } },
+    { id: 'emerald-forest', name: 'Xanh ngọc lục bảo', swatch: '#246b56', vars:
+      { '--th-bg': '#f1f7f5', '--th-surface': 'rgba(248,253,251,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#dfede8',
+        '--th-text': '#1b332c', '--th-muted': '#54736a', '--th-accent': '#246b56', '--th-border': 'rgba(36,107,86,0.22)' } },
+    { id: 'amber-gold', name: 'Vàng hổ phách rực rỡ', swatch: '#c78226', vars:
+      { '--th-bg': '#fcf8f0', '--th-surface': 'rgba(255,252,245,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#f7ebd4',
+        '--th-text': '#3b2c17', '--th-muted': '#806b4d', '--th-accent': '#c78226', '--th-border': 'rgba(199,130,38,0.24)' } },
+    { id: 'sakura-blossom', name: 'Hồng hoa anh đào', swatch: '#e36888', vars:
+      { '--th-bg': '#fff5f8', '--th-surface': 'rgba(255,248,250,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#fce3eb',
+        '--th-text': '#3d222b', '--th-muted': '#8c616f', '--th-accent': '#e36888', '--th-border': 'rgba(227,104,136,0.24)' } },
+    { id: 'sky-cerulean', name: 'Xanh thiên thanh', swatch: '#3989c9', vars:
+      { '--th-bg': '#f2f8fd', '--th-surface': 'rgba(247,251,255,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#e0effa',
+        '--th-text': '#1c3142', '--th-muted': '#58758c', '--th-accent': '#3989c9', '--th-border': 'rgba(57,137,201,0.22)' } },
+    { id: 'dark-chocolate', name: 'Nâu socola cổ điển', swatch: '#5c3a28', vars:
+      { '--th-bg': '#f5f0ec', '--th-surface': 'rgba(252,248,245,0.88)', '--th-card-top': '#fcf9f6', '--th-card-bot': '#e8ddd5',
+        '--th-text': '#2b1c14', '--th-muted': '#6e5649', '--th-accent': '#5c3a28', '--th-border': 'rgba(92,58,40,0.24)' } },
+    { id: 'plum-velvet', name: 'Tím mận chín quyến rũ', swatch: '#7a3b69', vars:
+      { '--th-bg': '#f9f3f7', '--th-surface': 'rgba(253,249,252,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#efe0eb',
+        '--th-text': '#331d2d', '--th-muted': '#78586f', '--th-accent': '#7a3b69', '--th-border': 'rgba(122,59,105,0.22)' } },
+    { id: 'olive-moss', name: 'Xanh rêu trầm ấm', swatch: '#687343', vars:
+      { '--th-bg': '#f5f6f0', '--th-surface': 'rgba(251,252,247,0.88)', '--th-card-top': '#ffffff', '--th-card-bot': '#e7eadc',
+        '--th-text': '#2c301e', '--th-muted': '#676d53', '--th-accent': '#687343', '--th-border': 'rgba(104,115,67,0.22)' } },
+    { id: 'pearl-minimal', name: 'Trắng ngọc trai tinh khôi', swatch: '#525252', vars:
+      { '--th-bg': '#fafafa', '--th-surface': 'rgba(255,255,255,0.92)', '--th-card-top': '#ffffff', '--th-card-bot': '#f2f2f2',
+        '--th-text': '#1c1c1c', '--th-muted': '#6e6e6e', '--th-accent': '#383838', '--th-border': 'rgba(0,0,0,0.12)' } },
+    { id: 'obsidian-gold', name: 'Đen huyền ánh vàng kim', swatch: '#d4af37', vars:
+      { '--th-bg': '#121110', '--th-surface': 'rgba(26,24,22,0.9)', '--th-card-top': '#1f1d1a', '--th-card-bot': '#171513',
+        '--th-text': '#f5efe6', '--th-muted': '#a3998b', '--th-accent': '#d4af37', '--th-border': 'rgba(212,175,55,0.28)' } }
   ];
+
 
   const widget = document.createElement('div');
   widget.className = 'theme-widget';
@@ -1284,4 +1668,171 @@ if (roomRef) {
   }
 
   animateParticles();
+})();
+/* === GIAI ĐOẠN 4 & 5: 10 STYLE ĐỘC QUYỀN + ĐỒNG BỘ 20 BẢNG MÀU === */
+(function initSkinSwitcher() {
+  const timelineEl = document.querySelector('.timeline');
+  if (!timelineEl || document.getElementById('skinSwitcherBar')) return;
+
+  const skins = [
+    { id: 'minimal', label: '✦ Tạp chí' },
+    { id: 'vibrant', label: '☀ Thanh xuân' },
+    { id: 'polaroid', label: '❏ Polaroid' },
+    { id: 'cinema', label: '🎬 Điện ảnh' },
+    { id: 'pastel', label: '🌸 Kẹo ngọt' },
+    { id: 'newspaper', label: '📰 Nhật báo' },
+    { id: 'sunset', label: '🌅 Hoàng hôn' },
+    { id: 'botanical', label: '🌿 Vườn xanh' },
+    { id: 'royal', label: '👑 Hoàng gia' },
+    { id: 'grid', label: '⊞ Lưới ảnh' }
+  ];
+
+  const bar = document.createElement('div');
+  bar.id = 'skinSwitcherBar';
+  bar.className = 'skin-switcher-bar';
+  bar.innerHTML = skins.map(s =>
+    '<button type="button" class="skin-pill-btn" data-skin="' + s.id + '">' + s.label + '</button>'
+  ).join('');
+
+  timelineEl.parentNode.insertBefore(bar, timelineEl);
+
+  function clearCustomBodyVars() {
+    ['--th-bg', '--th-surface', '--th-card-top', '--th-card-bot', '--th-text', '--th-muted', '--th-accent', '--th-border']
+      .forEach(v => document.body.style.removeProperty(v));
+  }
+
+  function applyRootVarsToBody() {
+    const rootStyle = document.documentElement.style;
+    ['--th-bg', '--th-surface', '--th-card-top', '--th-card-bot', '--th-text', '--th-muted', '--th-accent', '--th-border']
+      .forEach(v => {
+        const val = rootStyle.getPropertyValue(v);
+        if (val) document.body.style.setProperty(v, val);
+      });
+  }
+
+  // Tự động nhận diện khi khách bấm vào nút chọn 20 màu ở góc màn hình
+  const rootObserver = new MutationObserver(() => {
+    applyRootVarsToBody();
+  });
+  rootObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+
+  function syncSkinButtons(skinName) {
+    const target = (skinName === 'editorial' || !skinName) ? 'minimal' : skinName;
+    if (document.body.getAttribute('data-skin') !== target) {
+      document.body.setAttribute('data-skin', target);
+    }
+    bar.querySelectorAll('.skin-pill-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.skin === target);
+    });
+  }
+
+  bar.querySelectorAll('.skin-pill-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const chosen = btn.dataset.skin;
+      if (chosen !== 'minimal' && window.allowAllSkins === false) {
+        alert('✨ Giao diện "' + btn.textContent.trim() + '" thuộc gói Nâng cấp Đa giao diện. Liên hệ Admin để mở khóa ngay nhé!');
+        return;
+      }
+      clearCustomBodyVars();
+      syncSkinButtons(chosen);
+      if (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) {
+        currentRoomConfig.skin = chosen;
+      }
+      if (typeof roomRef !== 'undefined' && roomRef) {
+        try {
+          await roomRef.update({ skin: chosen });
+        } catch (e) {
+          console.warn('Chưa lưu được skin lên cloud:', e);
+        }
+      }
+    });
+  });
+
+  if (typeof roomRef !== 'undefined' && roomRef) {
+    roomRef.onSnapshot(doc => {
+      if (!doc.exists) return;
+      const d = doc.data();
+      window.allowAllSkins = d.allowAllSkins !== false;
+      syncSkinButtons(d.skin || 'minimal');
+    });
+  } else {
+    setTimeout(() => syncSkinButtons(document.body.getAttribute('data-skin')), 600);
+  }
+})();
+/* === TRANG CHỦ GỐC THE MOMENTO (CHỈ CHẠY KHI KHÔNG CÓ ?id=...) === */
+(function initLandingHome() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('id')) return;
+
+  document.body.classList.add('is-landing-home');
+  document.title = 'The Momento · Lưu giữ kỷ niệm trực tuyến';
+
+  const eyebrow = document.querySelector('#cover .eyebrow');
+  const title = document.querySelector('#cover .cover-title');
+  const note = document.querySelector('#cover .cover-note');
+  const openBtn = document.getElementById('openButton');
+  const footerTag = document.querySelector('#cover .cover-footer-tag');
+
+  if (eyebrow) eyebrow.textContent = 'THE MOMENTO · ARCHIVE STUDIO';
+  if (title) title.innerHTML = 'Lưu giữ những thước phim,<br><em>của riêng bạn.</em>';
+  if (note) note.textContent = 'Không gian lưu trữ kỷ niệm trực tuyến tinh tế dành cho tình yêu, tình bạn, gia đình và hành trình khôn lớn của bé.';
+  if (footerTag) footerTag.textContent = 'TÌNH YÊU · BẠN BÈ · GIA ĐÌNH · NHẬT KÝ BÉ';
+
+  function getSetupBackdrop() {
+    const closeBtn = document.getElementById('closeSetupBtn');
+    return closeBtn ? closeBtn.closest('.modal-backdrop') : null;
+  }
+
+  function setSetupVisible(visible) {
+    const bd = getSetupBackdrop();
+    if (!bd) return;
+    if (visible) {
+      bd.classList.add('open');
+      bd.style.display = 'flex';
+    } else {
+      bd.classList.remove('open');
+      bd.style.display = 'none';
+    }
+  }
+
+  /* 1. Ẩn hộp thoại lúc mới mở trang chủ để hiện Trang bìa Vintage Classic */
+  setSetupVisible(false);
+
+  /* 2. Bấm nút "Bắt đầu tạo trang kỷ niệm" trên bìa thì mở hộp thoại */
+  if (openBtn) {
+    const labelSpan = openBtn.querySelector('span');
+    if (labelSpan) labelSpan.textContent = 'Bắt đầu tạo trang kỷ niệm';
+
+    openBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setSetupVisible(true);
+    }, true);
+  }
+
+  /* 3. Bấm nút X (#closeSetupBtn) hoặc bấm ra vùng nền tối bên ngoài để đóng */
+  const closeSetupBtn = document.getElementById('closeSetupBtn');
+  if (closeSetupBtn) {
+    closeSetupBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setSetupVisible(false);
+    }, true);
+  }
+
+  const bd = getSetupBackdrop();
+  if (bd) {
+    bd.addEventListener('click', (e) => {
+      if (e.target === bd) setSetupVisible(false);
+    });
+  }
+})();
+/* === HIỆN MƯỢT TRANG BÌA SAU KHI TẢI XONG DỮ LIỆU PHÒNG === */
+(function revealRoomCover() {
+  if (!document.body.classList.contains('loading-room')) return;
+  const show = () => document.body.classList.add('room-ready');
+  if (typeof roomRef !== 'undefined' && roomRef) {
+    roomRef.get().then(show).catch(show);
+  }
+  setTimeout(show, 800);
 })();
