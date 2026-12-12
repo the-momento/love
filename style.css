@@ -1250,127 +1250,116 @@ body[data-skin="grid"] .memory-caption {
   }
 }
 
-   /* =======================================================
-   TRANG CHỦ GỐC THE MOMENTO (PHONG CÁCH ANIME GIẤY CRAFT)
-   Chỉ kích hoạt khi vào link gốc (không có ?id=...)
+ /* =======================================================
+   TRANG CHỦ GỐC THE MOMENTO (TẠP CHÍ POLAROID KÝ ỨC)
+   Màu nguyên bản sắc nét trên nền giấy kẻ ô ly thanh thoát
    ======================================================= */
 body.is-landing-home {
-  --th-bg: #FFCC00;
+  --th-bg: #FFFFFF;
   --th-surface: #FFFFFF;
   --th-card-top: #FFFFFF;
   --th-card-bot: #FFFFFF;
   --th-text: #1C1C1E;
-  --th-muted: #48484A;
+  --th-muted: #636366;
   --th-accent: #FF3B30;
   --th-border: #1C1C1E;
-  background-color: #FFCC00 !important;
+  background-color: #F8F8FA !important;
   background-image:
-    radial-gradient(#1C1C1E 2px, transparent 2px),
-    radial-gradient(#FFFFFF 2px, #FFCC00 2px) !important;
-  background-size: 40px 40px !important;
-  background-position: 0 0, 20px 20px !important;
+    linear-gradient(to right, #E5E5EA 1px, transparent 1px),
+    linear-gradient(to bottom, #E5E5EA 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
   animation: none !important;
 }
 
-/* Mảng giấy cắt hình học phía sau khung lớn */
+/* Tấm bìa lót màu Vàng nghệ thuật nghiêng nhẹ phía sau khung chính */
 body.is-landing-home .cover-rings {
-  width: 820px !important;
-  height: 540px !important;
-  border-radius: 18px !important;
-  background: #007AFF !important;
-  border: 3px solid #1C1C1E !important;
-  box-shadow: 12px 12px 0 #1C1C1E !important;
-  transform: translate(-50%, -50%) rotate(-3.5deg) !important;
-  animation: craftLayerFloat 6s ease-in-out infinite alternate !important;
+  width: 790px !important;
+  height: 490px !important;
+  border-radius: 6px !important;
+  background: #FFCC00 !important;
+  border: 2px solid #1C1C1E !important;
+  box-shadow: 0 20px 45px rgba(28, 28, 30, 0.12) !important;
+  transform: translate(-50%, -50%) rotate(-2.2deg) !important;
+  animation: none !important;
 }
 
-@keyframes craftLayerFloat {
-  0% { transform: translate(-50%, -50%) rotate(-3.5deg); }
-  100% { transform: translate(-50%, -50%) rotate(-2deg) translateY(-6px); }
-}
-
-/* Khung thẻ bên ngoài TO HƠN phong cách Anime Giấy Craft */
+/* Khung thẻ chính bên ngoài TO HƠN kiểu Bìa Tạp Chí Nghệ Thuật */
 body.is-landing-home .cover-inner {
   position: relative;
   z-index: 5;
   max-width: 760px !important;
   width: 92vw !important;
-  padding: 64px 52px !important;
+  padding: 64px 56px !important;
   background: #FFFFFF !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border: 3px solid #1C1C1E !important;
-  outline: none !important;
-  border-radius: 16px !important;
-  box-shadow:
-    -10px -10px 0 #34C759,
-    12px 12px 0 #1C1C1E !important;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease !important;
+  border: 2px solid #1C1C1E !important;
+  outline: 1px solid #D1D1D6 !important;
+  outline-offset: -10px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 24px 50px rgba(28, 28, 30, 0.14) !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
 }
 
 body.is-landing-home .cover-inner:hover {
-  transform: translate(-3px, -3px) !important;
-  box-shadow:
-    -13px -13px 0 #34C759,
-    16px 16px 0 #1C1C1E !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 32px 60px rgba(28, 28, 30, 0.18) !important;
 }
 
-/* Hai miếng băng dính giấy Washi ở góc trên & dưới */
+/* Hai kẹp ghim & tem màu nguyên bản ở góc bìa */
 body.is-landing-home .cover-inner::before,
 body.is-landing-home .cover-inner::after {
-  content: '★';
   position: absolute;
-  width: 46px;
-  height: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: 900;
-  border: 2.5px solid #1C1C1E;
-  box-shadow: 3px 3px 0 #1C1C1E;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border: 1.5px solid #1C1C1E;
   text-shadow: none !important;
   animation: none !important;
   pointer-events: none;
 }
 
 body.is-landing-home .cover-inner::before {
-  top: -14px;
-  left: 34px;
-  background: #FF3B30;
+  content: 'NO. 01 • ARCHIVE';
+  top: -13px;
+  left: 32px;
+  background: #007AFF;
   color: #FFFFFF;
-  transform: rotate(-6deg);
+  border-radius: 3px;
 }
 
 body.is-landing-home .cover-inner::after {
-  bottom: -14px;
-  right: 34px;
-  background: #AF52DE;
-  color: #FFCC00;
-  transform: rotate(5deg);
+  content: '★ LIMITED EDITION';
+  bottom: -13px;
+  right: 32px;
+  background: #34C759;
+  color: #1C1C1E;
+  border-radius: 3px;
 }
 
-/* Nhãn trên cùng dạng tem giấy cắt */
+/* Nhãn thương hiệu phía trên kiểu nhãn dán tối giản */
 body.is-landing-home .eyebrow {
   display: inline-block;
-  padding: 7px 18px;
-  border-radius: 6px;
-  background: #5856D6 !important;
-  border: 2.5px solid #1C1C1E !important;
-  letter-spacing: 0.16em;
+  padding: 5px 14px;
+  border-radius: 3px;
+  background: #1C1C1E !important;
+  border: none !important;
+  letter-spacing: 0.2em;
   color: #FFFFFF !important;
-  font-weight: 800;
-  box-shadow: 4px 4px 0 #1C1C1E !important;
-  transform: rotate(-1.5deg);
+  font-weight: 700;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
-/* Tiêu đề chính & chữ nhấn màu Đỏ nguyên bản */
+/* Tiêu đề chính sắc nét kiểu tạp chí & từ nhấn màu Đỏ nguyên bản */
 body.is-landing-home .cover-title {
-  font-size: clamp(34px, 5.5vw, 52px) !important;
+  font-size: clamp(34px, 5vw, 50px) !important;
   line-height: 1.2;
   margin: 22px 0 18px;
   color: #1C1C1E !important;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 body.is-landing-home .cover-title em {
@@ -1379,33 +1368,32 @@ body.is-landing-home .cover-title em {
   -webkit-text-fill-color: #FF3B30 !important;
   color: #FF3B30 !important;
   filter: none !important;
-  text-decoration: underline wavy #007AFF 3px;
-  text-underline-offset: 6px;
+  border-bottom: 3px solid #FFCC00;
+  padding-bottom: 2px;
 }
 
 body.is-landing-home .cover-note {
-  max-width: 520px;
-  margin: 0 auto 32px;
-  line-height: 1.65;
-  font-size: 16px;
-  color: #1C1C1E !important;
-  font-weight: 500;
+  max-width: 500px;
+  margin: 0 auto 34px;
+  line-height: 1.7;
+  font-size: 15.5px;
+  color: #48484A !important;
 }
 
-/* Nút Bắt đầu tạo trang kỷ niệm phong cách nút giấy nổi 3D */
+/* Nút Bắt đầu tạo trang kỷ niệm thanh lịch, phản hồi chạm sắc nét */
 body.is-landing-home .open-btn {
   position: relative;
   overflow: hidden;
   background: #FF3B30 !important;
   color: #FFFFFF !important;
-  border: 3px solid #1C1C1E !important;
-  border-radius: 12px !important;
-  padding: 16px 38px !important;
-  font-size: 16px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.03em;
-  box-shadow: 6px 6px 0 #1C1C1E !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+  border: 2px solid #1C1C1E !important;
+  border-radius: 999px !important;
+  padding: 15px 36px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px rgba(255, 59, 48, 0.28) !important;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 body.is-landing-home .open-btn::after {
@@ -1413,141 +1401,145 @@ body.is-landing-home .open-btn::after {
 }
 
 body.is-landing-home .open-btn:hover {
-  background: #34C759 !important;
-  color: #1C1C1E !important;
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 8px 8px 0 #1C1C1E !important;
+  background: #1C1C1E !important;
+  color: #FFCC00 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 24px rgba(28, 28, 30, 0.25) !important;
 }
 
 body.is-landing-home .open-btn:active {
-  transform: translate(4px, 4px) !important;
-  box-shadow: 2px 2px 0 #1C1C1E !important;
+  transform: scale(0.96) !important;
 }
 
 body.is-landing-home .cover-footer-tag {
-  margin-top: 32px;
+  margin-top: 34px;
   padding-top: 18px;
-  border-top: 2.5px dashed #1C1C1E !important;
-  letter-spacing: 0.16em;
-  font-size: 12px;
-  color: #1C1C1E !important;
-  font-weight: 800;
+  border-top: 1.5px solid #E5E5EA !important;
+  letter-spacing: 0.2em;
+  font-size: 11.5px;
+  color: #636366 !important;
+  font-weight: 700;
 }
 
 /* =======================================================
-   CỬA SỔ KHỞI TẠO BÊN TRONG: NHỎ HƠN & HƯỚNG GIẤY KHÁC BIỆT
+   CỬA SỔ KHỞI TẠO BÊN TRONG: NHỎ GỌN KIỂU VÉ KỶ NIỆM (TICKET)
    ======================================================= */
 body.is-landing-home .modal-backdrop {
-  background: rgba(28, 28, 30, 0.72) !important;
-  backdrop-filter: none !important;
+  background: rgba(28, 28, 30, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
 }
 
 body.is-landing-home .setup-modal-box {
-  max-width: 360px !important;
+  max-width: 355px !important;
   width: 90vw !important;
   padding: 24px 20px !important;
   background: #FFFFFF !important;
-  border: 3px solid #1C1C1E !important;
-  border-radius: 14px !important;
-  transform: rotate(1.2deg) !important;
-  box-shadow:
-    8px -8px 0 #AF52DE,
-    -8px 8px 0 #007AFF,
-    10px 10px 0 #1C1C1E !important;
+  border: 2px solid #1C1C1E !important;
+  border-top: 8px solid #5856D6 !important;
+  border-radius: 10px !important;
+  transform: none !important;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3) !important;
 }
 
 body.is-landing-home #setupModalTitle {
-  color: #5856D6 !important;
-  font-size: 19px !important;
-  font-weight: 900 !important;
+  color: #1C1C1E !important;
+  font-size: 18.5px !important;
+  font-weight: 800 !important;
 }
 
 body.is-landing-home #closeSetupBtn {
-  background: #FF3B30 !important;
-  color: #FFFFFF !important;
-  border: 2px solid #1C1C1E !important;
-  border-radius: 6px !important;
+  background: #F2F2F7 !important;
+  color: #1C1C1E !important;
+  border: 1.5px solid #1C1C1E !important;
+  border-radius: 50% !important;
   width: 28px !important;
   height: 28px !important;
-  font-weight: 900 !important;
-  box-shadow: 2px 2px 0 #1C1C1E !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+
+body.is-landing-home #closeSetupBtn:hover {
+  background: #FF3B30 !important;
+  color: #FFFFFF !important;
 }
 
 body.is-landing-home #setupModalSub {
-  color: #1C1C1E !important;
-  font-weight: 700 !important;
+  color: #636366 !important;
+  font-weight: 600 !important;
   font-size: 12.5px !important;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed #D1D1D6;
 }
 
-/* Các nút chọn mục đích dạng thẻ giấy cắt */
+/* Các nút chọn mục đích dạng nhãn màu cơ bản tinh tế */
 body.is-landing-home .purpose-opt,
 body.is-landing-home .fam-sub-opt {
-  border: 2px solid #1C1C1E !important;
-  border-radius: 8px !important;
-  font-weight: 800 !important;
-  box-shadow: 3px 3px 0 #1C1C1E !important;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease !important;
+  background: #F8F8FA !important;
+  border: 1.5px solid #D1D1D6 !important;
+  border-radius: 6px !important;
+  color: #1C1C1E !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  transition: all 0.18s ease !important;
 }
 
 body.is-landing-home .purpose-opt.active,
 body.is-landing-home .fam-sub-opt.active {
-  background: #FFCC00 !important;
-  color: #1C1C1E !important;
-  transform: translate(-1px, -1px) rotate(-1deg) !important;
+  background: #5856D6 !important;
+  border-color: #1C1C1E !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px) !important;
 }
 
 body.is-landing-home .purpose-opt:active,
 body.is-landing-home .fam-sub-opt:active {
-  transform: translate(2px, 2px) !important;
-  box-shadow: 1px 1px 0 #1C1C1E !important;
+  transform: scale(0.95) !important;
 }
 
-/* Ô nhập liệu giấy thủ công viền đen sắc nét */
+/* Ô nhập liệu gọn gàng */
 body.is-landing-home .setup-modal-box .form-group label {
   color: #1C1C1E !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   font-size: 12px !important;
 }
 
 body.is-landing-home .setup-modal-box input {
-  background: #F2F2F7 !important;
-  border: 2.5px solid #1C1C1E !important;
-  border-radius: 8px !important;
+  background: #F8F8FA !important;
+  border: 1.5px solid #C7C7CC !important;
+  border-radius: 6px !important;
   color: #1C1C1E !important;
-  font-weight: 600 !important;
-  box-shadow: inset 2px 2px 0 #8E8E93 !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
 }
 
 body.is-landing-home .setup-modal-box input:focus {
   background: #FFFFFF !important;
+  border-color: #007AFF !important;
   outline: none !important;
-  box-shadow: 3px 3px 0 #007AFF !important;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15) !important;
 }
 
-/* Nút submit bên trong cửa sổ nhỏ */
+/* Nút submit bên trong vé khởi tạo */
 body.is-landing-home #setupSubmitBtn {
   background: #007AFF !important;
   color: #FFFFFF !important;
-  border: 2.5px solid #1C1C1E !important;
-  border-radius: 10px !important;
-  font-weight: 900 !important;
-  box-shadow: 5px 5px 0 #1C1C1E !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease !important;
+  border: 1.5px solid #1C1C1E !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px rgba(0, 122, 255, 0.25) !important;
+  transition: transform 0.18s ease, background 0.18s ease !important;
 }
 
 body.is-landing-home #setupSubmitBtn:hover {
   background: #34C759 !important;
   color: #1C1C1E !important;
-  transform: translate(-2px, -2px) !important;
-  box-shadow: 7px 7px 0 #1C1C1E !important;
 }
 
 body.is-landing-home #setupSubmitBtn:active {
-  transform: translate(3px, 3px) !important;
-  box-shadow: 2px 2px 0 #1C1C1E !important;
+  transform: scale(0.96) !important;
 }
 
-/* Phụ kiện giấy cắt anime bay & bung sao khi chạm */
+/* Phụ kiện tối giản bay nhẹ & hiệu ứng chạm tinh tế */
 .landing-spark-layer {
   position: fixed;
   inset: 0;
@@ -1560,34 +1552,34 @@ body.is-landing-home #setupSubmitBtn:active {
   position: absolute;
   bottom: -40px;
   user-select: none;
-  font-weight: 900;
-  -webkit-text-stroke: 1.5px #1C1C1E;
-  text-shadow: 2px 2px 0 #1C1C1E;
+  font-weight: 700;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
   filter: none !important;
   animation: charmRise linear infinite;
 }
 
 @keyframes charmRise {
-  0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { transform: translateY(-112vh) rotate(360deg) scale(1.15); opacity: 0; }
+  0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.75; }
+  100% { transform: translateY(-112vh) rotate(360deg) scale(1.1); opacity: 0; }
 }
 
 .landing-tap-particle {
   position: fixed;
   pointer-events: none;
   z-index: 999999;
-  font-size: 19px;
-  font-weight: 900;
-  -webkit-text-stroke: 1.5px #1C1C1E;
-  text-shadow: 2px 2px 0 #1C1C1E;
-  animation: tapStarBurst 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  font-size: 16px;
+  font-weight: 800;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  animation: tapStarBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes tapStarBurst {
   0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
-  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(45deg); opacity: 0; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(35deg); opacity: 0; }
 }
 
 @media (max-width: 600px) {
@@ -1599,8 +1591,6 @@ body.is-landing-home #setupSubmitBtn:active {
     padding: 20px 16px !important;
   }
 }
-
-
 /* === ẨN NHẸ CHỮ MẶC ĐỊNH KHI LINK LẺ ĐANG TẢI DỮ LIỆU THẬT === */
 body.loading-room #cover .cover-inner {
   opacity: 0;
