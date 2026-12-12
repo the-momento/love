@@ -1470,17 +1470,19 @@ body.is-landing-home #setupModalSub {
 /* Các nút chọn mục đích đồng bộ Đỏ son - Đen - Trắng */
 body.is-landing-home .purpose-opt,
 body.is-landing-home .fam-sub-opt {
-  background: #FFFFFF !important;
+  background: #FFFFFF;
   border: 1.5px solid #D1D1D6 !important;
   border-radius: 4px !important;
-  color: #1C1C1E !important;
+  color: #1C1C1E;
   font-weight: 600 !important;
   box-shadow: none !important;
   transition: all 0.18s ease !important;
 }
 
 body.is-landing-home .purpose-opt.active,
-body.is-landing-home .fam-sub-opt.active {
+body.is-landing-home .purpose-opt[aria-pressed="true"],
+body.is-landing-home .fam-sub-opt.active,
+body.is-landing-home .fam-sub-opt[aria-pressed="true"] {
   background: #1C1C1E !important;
   border-color: #1C1C1E !important;
   color: #FFFFFF !important;
@@ -1514,19 +1516,20 @@ body.is-landing-home .setup-modal-box input:focus {
   box-shadow: none !important;
 }
 
-/* Nút submit bên trong thiệp khởi tạo */
+/* Nút Tạo không gian kỷ niệm màu Đen than đồng bộ */
 body.is-landing-home #setupSubmitBtn {
-  background: #FF3B30 !important;
+  background: #1C1C1E !important;
   color: #FFFFFF !important;
-  border: none !important;
+  border: 1.5px solid #1C1C1E !important;
   border-radius: 4px !important;
   font-weight: 700 !important;
-  box-shadow: 0 8px 18px rgba(255, 59, 48, 0.25) !important;
-  transition: transform 0.18s ease, background 0.18s ease !important;
+  box-shadow: 0 8px 18px rgba(28, 28, 30, 0.2) !important;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
 }
 
 body.is-landing-home #setupSubmitBtn:hover {
-  background: #1C1C1E !important;
+  background: #FF3B30 !important;
+  border-color: #FF3B30 !important;
   color: #FFFFFF !important;
 }
 
