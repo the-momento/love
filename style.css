@@ -1302,13 +1302,12 @@ body.is-landing-home .cover-inner:hover {
   box-shadow: 0 30px 56px rgba(28, 28, 30, 0.12) !important;
 }
 
-/* Góc trang trí tối giản kiểu dấu cắt in ấn (Crop marks) */
+/* Hai icon góc trên trái & dưới phải */
 body.is-landing-home .cover-inner::before,
 body.is-landing-home .cover-inner::after {
-  content: '✦';
   position: absolute;
-  font-size: 14px;
-  color: #FF3B30;
+  font-size: 15px;
+  color: #1C1C1E;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -1318,14 +1317,19 @@ body.is-landing-home .cover-inner::after {
 }
 
 body.is-landing-home .cover-inner::before {
+  content: '♥';
+  color: #FF3B30;
   top: 18px;
   left: 22px;
 }
 
 body.is-landing-home .cover-inner::after {
+  content: '✿';
+  color: #1C1C1E;
   bottom: 18px;
   right: 22px;
 }
+
 
 /* Nhãn thương hiệu phía trên tối giản sắc nét */
 body.is-landing-home .eyebrow {
