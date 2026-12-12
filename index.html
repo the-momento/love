@@ -363,6 +363,22 @@
       }, 860, sp);
     }
   });
+    document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.purpose-opt, .fam-sub-opt');
+    if (!btn) return;
+    var group = btn.parentElement;
+    if (group) {
+      group.querySelectorAll('.purpose-opt, .fam-sub-opt').forEach(function (el) {
+        el.classList.remove('active');
+        el.style.background = '#FFFFFF';
+        el.style.color = '#1C1C1E';
+      });
+    }
+    btn.classList.add('active');
+    btn.style.background = '#1C1C1E';
+    btn.style.color = '#FFFFFF';
+  });
+
 })();
 </script>
 
