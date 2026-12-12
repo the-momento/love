@@ -319,5 +319,51 @@
       document.body.appendChild(s1);
     })();
   </script>
+  <script>
+(function () {
+  if (location.search.indexOf('id=') > -1) return;
+
+  var layer = document.createElement('div');
+  layer.className = 'landing-spark-layer';
+  document.body.appendChild(layer);
+
+  var icons = ['✦', '♥', '✿', '✧', '❀', '✨', '❤'];
+  var colors = ['#d95d39', '#d96b8a', '#e69d45', '#f27878', '#c2465c', '#f4a261'];
+
+  for (var i = 0; i < 30; i++) {
+    var el = document.createElement('span');
+    el.className = 'landing-charm';
+    el.textContent = icons[i % icons.length];
+    el.style.left = (Math.random() * 98) + 'vw';
+    el.style.fontSize = (14 + Math.random() * 14) + 'px';
+    el.style.color = colors[i % colors.length];
+    el.style.animationDuration = (7 + Math.random() * 8) + 's';
+    el.style.animationDelay = (-Math.random() * 12) + 's';
+    layer.appendChild(el);
+  }
+
+  document.addEventListener('pointerdown', function (e) {
+    if (!document.body.classList.contains('is-landing-home')) return;
+    var burstIcons = ['✦', '♥', '✨', '✿', '✧'];
+    for (var j = 0; j < 9; j++) {
+      var sp = document.createElement('span');
+      sp.className = 'landing-tap-particle';
+      sp.textContent = burstIcons[j % burstIcons.length];
+      sp.style.left = e.clientX + 'px';
+      sp.style.top = e.clientY + 'px';
+      sp.style.color = colors[j % colors.length];
+      var angle = (Math.PI * 2 * j) / 9 + (Math.random() * 0.4);
+      var dist = 38 + Math.random() * 48;
+      sp.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      sp.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(sp);
+      setTimeout(function (node) {
+        if (node && node.parentNode) node.parentNode.removeChild(node);
+      }, 860, sp);
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
