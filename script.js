@@ -295,8 +295,97 @@ document.getElementById('setupCoupleForm').addEventListener('submit', async (e) 
       skin: currentRoomConfig.skin,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    const newUrl = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(newId);
-    window.location.href = newUrl;
+          const newUrl = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(newId);
+      setupBackdrop.classList.remove('open');
+      setupBackdrop.style.display = 'none';
+
+      // Tạo cửa sổ hiển thị Link + Mã QR + Tải QR + Chia sẻ trước khi vào trang
+           const qrApiUrl = 'https://qrserver.com' + encodeURIComponent(newUrl);
+
+      const doneBackdrop = document.createElement('div');
+      doneBackdrop.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(36,20,16,0.68);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px;animation:fadeIn .25s ease;';
+
+      doneBackdrop.innerHTML =
+        '<div style="width:100%;max-width:420px;background:rgba(255,253,251,0.97);border:1.5px solid #fff;border-radius:26px;padding:26px 22px;text-align:center;box-shadow:0 28px 70px rgba(140,62,42,0.35);color:#2d1e1b;font-family:inherit;position:relative;">' +
+          '<div style="display:inline-block;padding:5px 14px;border-radius:999px;background:#ffe8de;color:#c94e2e;font-size:11.5px;font-weight:700;letter-spacing:.08em;margin-bottom:10px;">✦ KHỞI TẠO THÀNH CÔNG ✦</div>' +
+          '<h3 style="margin:0 0 6px;font-size:21px;color:#2d1e1b;">Lưu lại không gian của bạn</h3>' +
+          '<p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#7a5850;">Hãy <b>sao chép link</b> hoặc <b>tải mã QR</b> về máy ngay bây giờ để không bị thất lạc trang kỷ niệm nhé!</p>' +
+
+          '<div style="background:#fff6f0;border:1.5px dashed rgba(217,93,57,0.45);border-radius:16px;padding:12px;margin-bottom:14px;">' +
+            '<img id="createdQrImg" src="' + qrApiUrl + '" crossorigin="anonymous" alt="Mã QR" style="width:168px;height:168px;border-radius:12px;background:#fff;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,0.08);display:block;margin:0 auto 10px;" />' +
+            '<div style="display:flex;gap:6px;align-items:center;background:#fff;border:1px solid rgba(217,93,57,0.3);border-radius:10px;padding:6px 8px;">' +
+              '<input id="createdLinkInput" type="text" readonly value="' + newUrl + '" style="flex:1;border:none;outline:none;font-size:12px;color:#4a332d;background:transparent;min-width:0;" />' +
+              '<button type="button" id="copyCreatedLinkBtn" style="border:none;border-radius:8px;padding:7px 12px;background:#d95d39;color:#fff;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Copy link</button>' +
+            '</div>' +
+            '<div style="margin-top:8px;font-size:12px;color:#8f5b4a;">Mã PIN quản trị của bạn: <b style="color:#c94e2e;">' + cleanPin + '</b></div>' +
+          '</div>' +
+
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">' +
+            '<button type="button" id="downloadCreatedQrBtn" style="padding:11px 10px;border-radius:12px;border:1.5px solid rgba(217,93,57,0.4);background:#fff;color:#b5482a;font-size:13px;font-weight:600;cursor:pointer;">⬇ Tải mã QR</button>' +
+            '<button type="button" id="shareCreatedLinkBtn" style="padding:11px 10px;border-radius:12px;border:1.5px solid rgba(217,93,57,0.4);background:#fff;color:#b5482a;font-size:13px;font-weight:600;cursor:pointer;">↗ Chia sẻ</button>' +
+          '</div>' +
+
+          '<button type="button" id="enterCreatedRoomBtn" style="width:100%;padding:14px;border:none;border-radius:999px;background:linear-gradient(135deg,#d45835 0%,#e67653 50%,#c2465c 100%);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(212,88,53,0.38);">Vào trang kỷ niệm của bạn →</button>' +
+        '</div>';
+
+      document.body.appendChild(doneBackdrop);
+
+      // 1. Nút Copy Link
+      document.getElementById('copyCreatedLinkBtn').addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(newUrl);
+        } catch (err) {
+          const inp = document.getElementById('createdLinkInput');
+          inp.select();
+          document.execCommand('copy');
+        }
+        this.textContent = '✓ Đã copy!';
+        this.style.background = '#2e8b57';
+        setTimeout(() => { this.textContent = 'Copy link'; this.style.background = '#d95d39'; }, 2200);
+      });
+
+      // 2. Nút Tải mã QR về máy dạng ảnh PNG
+      document.getElementById('downloadCreatedQrBtn').addEventListener('click', async function () {
+        const oldText = this.textContent;
+        this.textContent = 'Đang tải...';
+        try {
+          const res = await fetch(qrApiUrl);
+          const blob = await res.blob();
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'QR-' + newId + '.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          this.textContent = '✓ Đã tải QR!';
+        } catch (err) {
+          window.open(qrApiUrl, '_blank');
+          this.textContent = oldText;
+        }
+        setTimeout(() => { this.textContent = oldText; }, 2200);
+      });
+
+      // 3. Nút Chia sẻ nhanh
+      document.getElementById('shareCreatedLinkBtn').addEventListener('click', async function () {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'Không gian kỷ niệm của ' + clean1 + ' & ' + clean2,
+              text: 'Mở xem không gian kỷ niệm riêng của chúng mình nhé:',
+              url: newUrl
+            });
+          } catch (e) {}
+        } else {
+          document.getElementById('copyCreatedLinkBtn').click();
+          alert('Đã sao chép đường dẫn để bạn dán gửi qua Zalo / Messenger!');
+        }
+      });
+
+      // 4. Nút Vào trang kỷ niệm của bạn
+      document.getElementById('enterCreatedRoomBtn').addEventListener('click', function () {
+        window.location.href = newUrl;
+      });
+
   } catch (err) {
     msg.textContent = '❌ Lỗi tạo trang: ' + err.message;
     btn.disabled = false;
