@@ -1249,114 +1249,104 @@ body[data-skin="grid"] .memory-caption {
     box-sizing: border-box !important;
   }
 }
-
- /* =======================================================
-   TRANG CHỦ GỐC THE MOMENTO (TẠP CHÍ POLAROID KÝ ỨC)
-   Màu nguyên bản sắc nét trên nền giấy kẻ ô ly thanh thoát
+/* =======================================================
+   TRANG CHỦ GỐC THE MOMENTO (TỐI GIẢN ĐỎ SON & TRẮNG SỨ)
+   Chỉ dùng 3 màu nguyên bản: Trắng (#FFFFFF) - Đen (#1C1C1E) - Đỏ (#FF3B30)
    ======================================================= */
 body.is-landing-home {
-  --th-bg: #FFFFFF;
+  --th-bg: #F5F5F7;
   --th-surface: #FFFFFF;
   --th-card-top: #FFFFFF;
   --th-card-bot: #FFFFFF;
   --th-text: #1C1C1E;
-  --th-muted: #636366;
+  --th-muted: #6E6E73;
   --th-accent: #FF3B30;
   --th-border: #1C1C1E;
-  background-color: #F8F8FA !important;
-  background-image:
-    linear-gradient(to right, #E5E5EA 1px, transparent 1px),
-    linear-gradient(to bottom, #E5E5EA 1px, transparent 1px) !important;
-  background-size: 28px 28px !important;
+  background-color: #F5F5F7 !important;
+  background-image: radial-gradient(#D1D1D6 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
   animation: none !important;
 }
 
-/* Tấm bìa lót màu Vàng nghệ thuật nghiêng nhẹ phía sau khung chính */
+/* Khung lót kiến trúc thanh mảnh phía sau khung chính */
 body.is-landing-home .cover-rings {
-  width: 790px !important;
-  height: 490px !important;
-  border-radius: 6px !important;
-  background: #FFCC00 !important;
-  border: 2px solid #1C1C1E !important;
-  box-shadow: 0 20px 45px rgba(28, 28, 30, 0.12) !important;
-  transform: translate(-50%, -50%) rotate(-2.2deg) !important;
+  width: 784px !important;
+  height: 484px !important;
+  border-radius: 4px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #1C1C1E !important;
+  box-shadow: none !important;
+  transform: translate(calc(-50% + 10px), calc(-50% + 10px)) !important;
   animation: none !important;
 }
 
-/* Khung thẻ chính bên ngoài TO HƠN kiểu Bìa Tạp Chí Nghệ Thuật */
+/* Khung thẻ chính bên ngoài TO HƠN kiểu Bìa Ấn Phẩm Nghệ Thuật */
 body.is-landing-home .cover-inner {
   position: relative;
   z-index: 5;
   max-width: 760px !important;
   width: 92vw !important;
-  padding: 64px 56px !important;
+  padding: 68px 56px !important;
   background: #FFFFFF !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border: 2px solid #1C1C1E !important;
-  outline: 1px solid #D1D1D6 !important;
-  outline-offset: -10px !important;
-  border-radius: 6px !important;
-  box-shadow: 0 24px 50px rgba(28, 28, 30, 0.14) !important;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
+  border: 1.5px solid #1C1C1E !important;
+  outline: none !important;
+  border-radius: 4px !important;
+  box-shadow: 0 24px 48px rgba(28, 28, 30, 0.08) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
 }
 
 body.is-landing-home .cover-inner:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 32px 60px rgba(28, 28, 30, 0.18) !important;
+  transform: translate(-3px, -3px) !important;
+  box-shadow: 0 30px 56px rgba(28, 28, 30, 0.12) !important;
 }
 
-/* Hai kẹp ghim & tem màu nguyên bản ở góc bìa */
+/* Góc trang trí tối giản kiểu dấu cắt in ấn (Crop marks) */
 body.is-landing-home .cover-inner::before,
 body.is-landing-home .cover-inner::after {
+  content: '✦';
   position: absolute;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  padding: 4px 12px;
-  border: 1.5px solid #1C1C1E;
+  font-size: 14px;
+  color: #FF3B30;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   text-shadow: none !important;
   animation: none !important;
   pointer-events: none;
 }
 
 body.is-landing-home .cover-inner::before {
-  content: 'NO. 01 • ARCHIVE';
-  top: -13px;
-  left: 32px;
-  background: #007AFF;
-  color: #FFFFFF;
-  border-radius: 3px;
+  top: 18px;
+  left: 22px;
 }
 
 body.is-landing-home .cover-inner::after {
-  content: '★ LIMITED EDITION';
-  bottom: -13px;
-  right: 32px;
-  background: #34C759;
-  color: #1C1C1E;
-  border-radius: 3px;
+  bottom: 18px;
+  right: 22px;
 }
 
-/* Nhãn thương hiệu phía trên kiểu nhãn dán tối giản */
+/* Nhãn thương hiệu phía trên tối giản sắc nét */
 body.is-landing-home .eyebrow {
   display: inline-block;
   padding: 5px 14px;
-  border-radius: 3px;
+  border-radius: 2px;
   background: #1C1C1E !important;
   border: none !important;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: #FFFFFF !important;
+  font-size: 10.5px !important;
   font-weight: 700;
   box-shadow: none !important;
   transform: none !important;
 }
 
-/* Tiêu đề chính sắc nét kiểu tạp chí & từ nhấn màu Đỏ nguyên bản */
+/* Tiêu đề chính đen tuyền & từ nhấn Đỏ son duy nhất */
 body.is-landing-home .cover-title {
-  font-size: clamp(34px, 5vw, 50px) !important;
-  line-height: 1.2;
-  margin: 22px 0 18px;
+  font-size: clamp(34px, 5vw, 52px) !important;
+  line-height: 1.18;
+  margin: 24px 0 18px;
   color: #1C1C1E !important;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -1368,32 +1358,31 @@ body.is-landing-home .cover-title em {
   -webkit-text-fill-color: #FF3B30 !important;
   color: #FF3B30 !important;
   filter: none !important;
-  border-bottom: 3px solid #FFCC00;
-  padding-bottom: 2px;
+  border-bottom: none !important;
 }
 
 body.is-landing-home .cover-note {
-  max-width: 500px;
-  margin: 0 auto 34px;
+  max-width: 490px;
+  margin: 0 auto 36px;
   line-height: 1.7;
   font-size: 15.5px;
-  color: #48484A !important;
+  color: #6E6E73 !important;
 }
 
-/* Nút Bắt đầu tạo trang kỷ niệm thanh lịch, phản hồi chạm sắc nét */
+/* Nút Bắt đầu tạo trang kỷ niệm màu Đỏ son nguyên bản */
 body.is-landing-home .open-btn {
   position: relative;
   overflow: hidden;
   background: #FF3B30 !important;
   color: #FFFFFF !important;
-  border: 2px solid #1C1C1E !important;
-  border-radius: 999px !important;
-  padding: 15px 36px !important;
+  border: 1.5px solid #FF3B30 !important;
+  border-radius: 4px !important;
+  padding: 15px 38px !important;
   font-size: 15px !important;
   font-weight: 700 !important;
   letter-spacing: 0.04em;
-  box-shadow: 0 8px 20px rgba(255, 59, 48, 0.28) !important;
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+  box-shadow: 0 10px 24px rgba(255, 59, 48, 0.24) !important;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 body.is-landing-home .open-btn::after {
@@ -1402,43 +1391,44 @@ body.is-landing-home .open-btn::after {
 
 body.is-landing-home .open-btn:hover {
   background: #1C1C1E !important;
-  color: #FFCC00 !important;
+  border-color: #1C1C1E !important;
+  color: #FFFFFF !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 12px 24px rgba(28, 28, 30, 0.25) !important;
+  box-shadow: 0 14px 28px rgba(28, 28, 30, 0.22) !important;
 }
 
 body.is-landing-home .open-btn:active {
-  transform: scale(0.96) !important;
+  transform: scale(0.97) !important;
 }
 
 body.is-landing-home .cover-footer-tag {
-  margin-top: 34px;
+  margin-top: 38px;
   padding-top: 18px;
-  border-top: 1.5px solid #E5E5EA !important;
-  letter-spacing: 0.2em;
-  font-size: 11.5px;
-  color: #636366 !important;
-  font-weight: 700;
+  border-top: 1px solid #E5E5EA !important;
+  letter-spacing: 0.22em;
+  font-size: 11px;
+  color: #8E8E93 !important;
+  font-weight: 600;
 }
 
 /* =======================================================
-   CỬA SỔ KHỞI TẠO BÊN TRONG: NHỎ GỌN KIỂU VÉ KỶ NIỆM (TICKET)
+   CỬA SỔ KHỞI TẠO BÊN TRONG: NHỎ GỌN KIỂU THIỆP MỜI TỐI GIẢN
    ======================================================= */
 body.is-landing-home .modal-backdrop {
-  background: rgba(28, 28, 30, 0.65) !important;
+  background: rgba(28, 28, 30, 0.58) !important;
   backdrop-filter: blur(4px) !important;
 }
 
 body.is-landing-home .setup-modal-box {
-  max-width: 355px !important;
+  max-width: 350px !important;
   width: 90vw !important;
-  padding: 24px 20px !important;
+  padding: 26px 22px !important;
   background: #FFFFFF !important;
-  border: 2px solid #1C1C1E !important;
-  border-top: 8px solid #5856D6 !important;
-  border-radius: 10px !important;
+  border: 1.5px solid #1C1C1E !important;
+  border-top: 6px solid #FF3B30 !important;
+  border-radius: 6px !important;
   transform: none !important;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24) !important;
 }
 
 body.is-landing-home #setupModalTitle {
@@ -1448,55 +1438,55 @@ body.is-landing-home #setupModalTitle {
 }
 
 body.is-landing-home #closeSetupBtn {
-  background: #F2F2F7 !important;
+  background: transparent !important;
   color: #1C1C1E !important;
-  border: 1.5px solid #1C1C1E !important;
-  border-radius: 50% !important;
+  border: 1px solid #D1D1D6 !important;
+  border-radius: 4px !important;
   width: 28px !important;
   height: 28px !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   box-shadow: none !important;
 }
 
 body.is-landing-home #closeSetupBtn:hover {
   background: #FF3B30 !important;
+  border-color: #FF3B30 !important;
   color: #FFFFFF !important;
 }
 
 body.is-landing-home #setupModalSub {
-  color: #636366 !important;
-  font-weight: 600 !important;
+  color: #6E6E73 !important;
+  font-weight: 500 !important;
   font-size: 12.5px !important;
   padding-bottom: 10px;
-  border-bottom: 1.5px dashed #D1D1D6;
+  border-bottom: 1px solid #E5E5EA;
 }
 
-/* Các nút chọn mục đích dạng nhãn màu cơ bản tinh tế */
+/* Các nút chọn mục đích đồng bộ Đỏ son - Đen - Trắng */
 body.is-landing-home .purpose-opt,
 body.is-landing-home .fam-sub-opt {
-  background: #F8F8FA !important;
+  background: #FFFFFF !important;
   border: 1.5px solid #D1D1D6 !important;
-  border-radius: 6px !important;
+  border-radius: 4px !important;
   color: #1C1C1E !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   box-shadow: none !important;
   transition: all 0.18s ease !important;
 }
 
 body.is-landing-home .purpose-opt.active,
 body.is-landing-home .fam-sub-opt.active {
-  background: #5856D6 !important;
+  background: #1C1C1E !important;
   border-color: #1C1C1E !important;
   color: #FFFFFF !important;
-  transform: translateY(-1px) !important;
 }
 
 body.is-landing-home .purpose-opt:active,
 body.is-landing-home .fam-sub-opt:active {
-  transform: scale(0.95) !important;
+  transform: scale(0.96) !important;
 }
 
-/* Ô nhập liệu gọn gàng */
+/* Ô nhập liệu tinh gọn */
 body.is-landing-home .setup-modal-box .form-group label {
   color: #1C1C1E !important;
   font-weight: 700 !important;
@@ -1504,9 +1494,9 @@ body.is-landing-home .setup-modal-box .form-group label {
 }
 
 body.is-landing-home .setup-modal-box input {
-  background: #F8F8FA !important;
-  border: 1.5px solid #C7C7CC !important;
-  border-radius: 6px !important;
+  background: #F5F5F7 !important;
+  border: 1.5px solid #D1D1D6 !important;
+  border-radius: 4px !important;
   color: #1C1C1E !important;
   font-weight: 500 !important;
   box-shadow: none !important;
@@ -1514,32 +1504,32 @@ body.is-landing-home .setup-modal-box input {
 
 body.is-landing-home .setup-modal-box input:focus {
   background: #FFFFFF !important;
-  border-color: #007AFF !important;
+  border-color: #1C1C1E !important;
   outline: none !important;
-  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15) !important;
+  box-shadow: none !important;
 }
 
-/* Nút submit bên trong vé khởi tạo */
+/* Nút submit bên trong thiệp khởi tạo */
 body.is-landing-home #setupSubmitBtn {
-  background: #007AFF !important;
+  background: #FF3B30 !important;
   color: #FFFFFF !important;
-  border: 1.5px solid #1C1C1E !important;
-  border-radius: 999px !important;
+  border: none !important;
+  border-radius: 4px !important;
   font-weight: 700 !important;
-  box-shadow: 0 6px 16px rgba(0, 122, 255, 0.25) !important;
+  box-shadow: 0 8px 18px rgba(255, 59, 48, 0.25) !important;
   transition: transform 0.18s ease, background 0.18s ease !important;
 }
 
 body.is-landing-home #setupSubmitBtn:hover {
-  background: #34C759 !important;
-  color: #1C1C1E !important;
+  background: #1C1C1E !important;
+  color: #FFFFFF !important;
 }
 
 body.is-landing-home #setupSubmitBtn:active {
-  transform: scale(0.96) !important;
+  transform: scale(0.97) !important;
 }
 
-/* Phụ kiện tối giản bay nhẹ & hiệu ứng chạm tinh tế */
+/* Phụ kiện tối giản bay nhẹ & hiệu ứng chạm Đỏ son - Đen */
 .landing-spark-layer {
   position: fixed;
   inset: 0;
@@ -1552,7 +1542,7 @@ body.is-landing-home #setupSubmitBtn:active {
   position: absolute;
   bottom: -40px;
   user-select: none;
-  font-weight: 700;
+  font-weight: 600;
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
   filter: none !important;
@@ -1561,17 +1551,17 @@ body.is-landing-home #setupSubmitBtn:active {
 
 @keyframes charmRise {
   0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
-  15% { opacity: 0.75; }
-  85% { opacity: 0.75; }
-  100% { transform: translateY(-112vh) rotate(360deg) scale(1.1); opacity: 0; }
+  15% { opacity: 0.65; }
+  85% { opacity: 0.65; }
+  100% { transform: translateY(-112vh) rotate(360deg) scale(1.05); opacity: 0; }
 }
 
 .landing-tap-particle {
   position: fixed;
   pointer-events: none;
   z-index: 999999;
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 700;
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
   animation: tapStarBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -1579,18 +1569,19 @@ body.is-landing-home #setupSubmitBtn:active {
 
 @keyframes tapStarBurst {
   0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
-  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(35deg); opacity: 0; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(30deg); opacity: 0; }
 }
 
 @media (max-width: 600px) {
   body.is-landing-home .cover-inner {
-    padding: 44px 24px !important;
+    padding: 46px 24px !important;
   }
   body.is-landing-home .setup-modal-box {
-    max-width: 330px !important;
-    padding: 20px 16px !important;
+    max-width: 325px !important;
+    padding: 22px 18px !important;
   }
 }
+
 /* === ẨN NHẸ CHỮ MẶC ĐỊNH KHI LINK LẺ ĐANG TẢI DỮ LIỆU THẬT === */
 body.loading-room #cover .cover-inner {
   opacity: 0;
