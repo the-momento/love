@@ -1249,44 +1249,116 @@ body[data-skin="grid"] .memory-caption {
     box-sizing: border-box !important;
   }
 }
-/* =========================================================
-   TRANG CHỦ GỐC THE MOMENTO (PHONG CÁCH VINTAGE CLASSIC)
+/* =======================================================
+   TRANG CHỦ GỐC THE MOMENTO (PHONG CÁCH LUNG LINH & CHẠM NỔI BẬT)
    Chỉ kích hoạt khi vào link gốc (không có ?id=...)
-   ========================================================= */
+   ======================================================= */
 body.is-landing-home {
-  --th-bg: #f4ede2;
-  --th-surface: rgba(244, 237, 226, 0.94);
-  --th-card-top: #fcf8f2;
-  --th-card-bot: #efe6d8;
-  --th-text: #2c241e;
-  --th-muted: #786a5e;
-  --th-accent: #8f5b3c;
-  --th-border: #d8cbb8;
-  background-image: radial-gradient(#d8cbb8 0.9px, transparent 0.9px);
-  background-size: 24px 24px;
+  --th-bg: #fff2e6;
+  --th-surface: rgba(255, 245, 238, 0.9);
+  --th-card-top: #ffffff;
+  --th-card-bot: #ffe8de;
+  --th-text: #2d1e1b;
+  --th-muted: #7a5850;
+  --th-accent: #d95d39;
+  --th-border: rgba(235, 165, 138, 0.55);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 183, 148, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 88% 20%, rgba(255, 168, 200, 0.65) 0%, transparent 46%),
+    radial-gradient(circle at 50% 88%, rgba(255, 209, 153, 0.78) 0%, transparent 55%),
+    linear-gradient(135deg, #fff6ed 0%, #ffe1d6 48%, #f8cde0 100%) !important;
+  background-size: 150% 150% !important;
+  animation: landingAurora 10s ease-in-out infinite alternate !important;
 }
 
+@keyframes landingAurora {
+  0% { background-position: 0% 15%; }
+  100% { background-position: 100% 85%; }
+}
+
+/* Vòng hào quang xoay nhẹ phía sau thẻ */
+body.is-landing-home .cover-rings {
+  border: 1.5px dashed rgba(217, 93, 57, 0.35) !important;
+  box-shadow: 0 0 90px rgba(255, 162, 132, 0.5), inset 0 0 60px rgba(255, 255, 255, 0.85) !important;
+  animation: landingRingSpin 32s linear infinite !important;
+}
+
+@keyframes landingRingSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Khung thẻ chính giữa kiểu Kính mờ Ngọc trai 3D */
 body.is-landing-home .cover-inner {
+  position: relative;
+  z-index: 5;
   max-width: 600px;
   padding: 52px 40px;
-  background: #fcf8f2;
-  border: 1px solid #d4c5b0;
-  outline: 5px solid #fcf8f2;
-  outline-offset: -10px;
-  border-radius: 6px;
-  box-shadow: 0 24px 60px rgba(48, 36, 26, 0.12), 0 4px 12px rgba(48, 36, 26, 0.05);
+  background: rgba(255, 253, 251, 0.86) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+  outline: none !important;
+  border-radius: 28px !important;
+  box-shadow:
+    0 26px 65px rgba(184, 92, 66, 0.2),
+    0 6px 20px rgba(255, 150, 145, 0.18),
+    inset 0 0 0 1px rgba(238, 175, 148, 0.4) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
 }
 
+body.is-landing-home .cover-inner:hover,
+body.is-landing-home .cover-inner:active {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow:
+    0 32px 75px rgba(194, 92, 64, 0.28),
+    0 0 36px rgba(255, 176, 142, 0.45) !important;
+}
+
+/* Phụ kiện sao lấp lánh gắn ở 2 góc thẻ */
+body.is-landing-home .cover-inner::before,
+body.is-landing-home .cover-inner::after {
+  content: '✦';
+  position: absolute;
+  font-size: 20px;
+  color: #e06d53;
+  text-shadow: 0 0 12px rgba(255, 154, 118, 0.8);
+  animation: cornerTwinkle 2.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+body.is-landing-home .cover-inner::before { top: 18px; left: 22px; }
+body.is-landing-home .cover-inner::after { bottom: 18px; right: 22px; animation-delay: 1.2s; }
+
+@keyframes cornerTwinkle {
+  0% { transform: scale(0.8) rotate(0deg); opacity: 0.45; }
+  100% { transform: scale(1.25) rotate(25deg); opacity: 1; }
+}
+
+/* Nhãn trên cùng dạng viên ngọc ánh hồng */
 body.is-landing-home .eyebrow {
-  letter-spacing: 0.22em;
-  color: #8f5b3c;
-  font-weight: 600;
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 232, 218, 0.95), rgba(255, 218, 232, 0.95));
+  border: 1px solid rgba(217, 93, 57, 0.3);
+  letter-spacing: 0.18em;
+  color: #b5482a;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(217, 93, 57, 0.14);
 }
 
+/* Tiêu đề chính & chữ nghiêng chuyển sắc vàng hồng */
 body.is-landing-home .cover-title {
   font-size: clamp(30px, 5vw, 44px);
   line-height: 1.25;
-  margin: 14px 0 16px;
+  margin: 16px 0 16px;
+}
+
+body.is-landing-home .cover-title em {
+  background: linear-gradient(120deg, #c94e2e 0%, #e36b52 48%, #b84266 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(217, 93, 57, 0.22));
 }
 
 body.is-landing-home .cover-note {
@@ -1294,29 +1366,115 @@ body.is-landing-home .cover-note {
   margin: 0 auto 28px;
   line-height: 1.7;
   font-size: 14.5px;
+  color: #6b4c45;
 }
 
+/* Nút Bắt đầu tạo trang kỷ niệm rực rỡ + vệt sáng lướt & hiệu ứng chạm bật nảy */
 body.is-landing-home .open-btn {
-  background: #8f5b3c;
-  color: #fcf8f2;
-  border-color: #8f5b3c;
-  padding: 13px 28px;
-  font-size: 13.5px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d45835 0%, #e67653 50%, #c2465c 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 15px 34px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
   letter-spacing: 0.04em;
-  box-shadow: 0 10px 24px rgba(143, 91, 60, 0.25);
+  box-shadow:
+    0 12px 28px rgba(212, 88, 53, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.5) !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease !important;
+}
+
+body.is-landing-home .open-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -65%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: rotate(25deg);
+  animation: landingBtnShimmer 3s infinite;
+}
+
+@keyframes landingBtnShimmer {
+  0% { left: -65%; }
+  55%, 100% { left: 135%; }
 }
 
 body.is-landing-home .open-btn:hover {
-  background: #77492e;
+  transform: translateY(-3px) scale(1.04) !important;
+  box-shadow:
+    0 18px 36px rgba(212, 88, 53, 0.5),
+    0 0 24px rgba(255, 160, 128, 0.65) !important;
+}
+
+body.is-landing-home .open-btn:active {
+  transform: scale(0.94) !important;
+  box-shadow: 0 6px 16px rgba(212, 88, 53, 0.45) !important;
+}
+
+/* Hiệu ứng chạm nổi bật cho toàn bộ nút trong hộp Khởi tạo (Ảnh 2) */
+body.is-landing-home button {
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.25s ease, border-color 0.25s ease !important;
+}
+
+body.is-landing-home button:hover {
   transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(217, 93, 57, 0.18);
+}
+
+body.is-landing-home button:active {
+  transform: scale(0.93) !important;
 }
 
 body.is-landing-home .cover-footer-tag {
   margin-top: 28px;
   padding-top: 16px;
-  border-top: 1px dashed #d8cbb8;
+  border-top: 1px dashed rgba(217, 93, 57, 0.35);
   letter-spacing: 0.16em;
   font-size: 11px;
+  color: #8f5b4a;
+  font-weight: 600;
+}
+
+/* Phụ kiện bay lung linh & tia sao bung tỏa khi chạm */
+.landing-spark-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.landing-charm {
+  position: absolute;
+  bottom: -40px;
+  user-select: none;
+  animation: charmRise linear infinite;
+  filter: drop-shadow(0 4px 10px rgba(224, 109, 83, 0.38));
+}
+
+@keyframes charmRise {
+  0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+  15% { opacity: 0.95; }
+  85% { opacity: 0.85; }
+  100% { transform: translateY(-112vh) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+.landing-tap-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999999;
+  font-size: 17px;
+  animation: tapStarBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tapStarBurst {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(45deg); opacity: 0; }
 }
 
 @media (max-width: 600px) {
@@ -1325,6 +1483,7 @@ body.is-landing-home .cover-footer-tag {
     padding: 40px 24px;
   }
 }
+
 /* === ẨN NHẸ CHỮ MẶC ĐỊNH KHI LINK LẺ ĐANG TẢI DỮ LIỆU THẬT === */
 body.loading-room #cover .cover-inner {
   opacity: 0;
