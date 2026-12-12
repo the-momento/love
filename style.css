@@ -1373,19 +1373,19 @@ body.is-landing-home .cover-note {
   color: #6E6E73 !important;
 }
 
-/* Nút Bắt đầu tạo trang kỷ niệm màu Đỏ son nguyên bản */
+/* Nút Bắt đầu tạo trang kỷ niệm màu Đen than nguyên bản */
 body.is-landing-home .open-btn {
   position: relative;
   overflow: hidden;
-  background: #FF3B30 !important;
+  background: #1C1C1E !important;
   color: #FFFFFF !important;
-  border: 1.5px solid #FF3B30 !important;
+  border: 1.5px solid #1C1C1E !important;
   border-radius: 4px !important;
   padding: 15px 38px !important;
   font-size: 15px !important;
   font-weight: 700 !important;
   letter-spacing: 0.04em;
-  box-shadow: 0 10px 24px rgba(255, 59, 48, 0.24) !important;
+  box-shadow: 0 10px 24px rgba(28, 28, 30, 0.2) !important;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
@@ -1394,12 +1394,13 @@ body.is-landing-home .open-btn::after {
 }
 
 body.is-landing-home .open-btn:hover {
-  background: #1C1C1E !important;
-  border-color: #1C1C1E !important;
+  background: #FF3B30 !important;
+  border-color: #FF3B30 !important;
   color: #FFFFFF !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 14px 28px rgba(28, 28, 30, 0.22) !important;
+  box-shadow: 0 14px 28px rgba(255, 59, 48, 0.28) !important;
 }
+
 
 body.is-landing-home .open-btn:active {
   transform: scale(0.97) !important;
