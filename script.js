@@ -300,8 +300,7 @@ document.getElementById('setupCoupleForm').addEventListener('submit', async (e) 
       setupBackdrop.style.display = 'none';
 
       // Tạo cửa sổ hiển thị Link + Mã QR + Tải QR + Chia sẻ trước khi vào trang
-           const qrApiUrl = 'https://qrserver.com' + encodeURIComponent(newUrl);
-
+      const qrApiUrl = ['https://', 'api.', 'qrserver.com', '/v1/create-qr-code/?size=240x240&data='].join('') + encodeURIComponent(newUrl);
       const doneBackdrop = document.createElement('div');
       doneBackdrop.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(36,20,16,0.68);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:18px;animation:fadeIn .25s ease;';
 
