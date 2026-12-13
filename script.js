@@ -36,7 +36,7 @@ function applyRoomConfig(rawData = {}) {
     'newspaper', 'sunset', 'botanical', 'royal', 'grid',
     'gallery', 'square', 'magazine'
   ];
-    currentRoomConfig = {
+  currentRoomConfig = {
     purpose: ['love', 'friends', 'family', 'personal'].includes(rawData.purpose) ? rawData.purpose : 'love',
     tier: ['basic', 'married', 'baby', 'extended'].includes(rawData.tier) ? rawData.tier : 'basic',
     skin: validSkins.includes(rawData.skin) ? rawData.skin : 'minimal',
@@ -46,7 +46,26 @@ function applyRoomConfig(rawData = {}) {
   document.body.setAttribute('data-purpose', currentRoomConfig.purpose);
   document.body.setAttribute('data-tier', currentRoomConfig.tier);
   document.body.setAttribute('data-skin', currentRoomConfig.skin);
+
+  // Tự động đổi logo tròn trên tab trình duyệt theo đúng 6 loại hành trình
+  let logoFile = 'yeu.png';
+  if (currentRoomConfig.purpose === 'friends') logoFile = 'fr.png';
+  else if (currentRoomConfig.purpose === 'personal') logoFile = 'me.png';
+  else if (currentRoomConfig.purpose === 'family') {
+    if (currentRoomConfig.tier === 'baby') logoFile = 'be.png';
+    else if (currentRoomConfig.tier === 'extended') logoFile = 'biggd.png';
+    else logoFile = 'gdnho.png';
+  }
+  let favEl = document.querySelector("link[rel*='icon']");
+  if (!favEl) {
+    favEl = document.createElement('link');
+    favEl.rel = 'icon';
+    document.head.appendChild(favEl);
+  }
+  favEl.type = 'image/png';
+  favEl.href = logoFile;
 }
+
 
 applyRoomConfig();
 
@@ -737,7 +756,16 @@ if (roomRef) {
     if (data.adminPin) activeAdminPin = data.adminPin;
     isHighQualityRoom = Boolean(data.highQuality);
     applyRoomConfig(data);
-    if (data.name1 && data.name2) applyCoupleNames(data.name1, data.name2);
+   if (data.name1) {
+  if (currentRoomConfig.purpose === 'personal') {
+    const brandEl = document.getElementById('coupleNames');
+    if (brandEl) brandEl.textContent = data.name1;
+    document.title = data.name1 + ' — The Momento';
+  } else if (data.name2) {
+    applyCoupleNames(data.name1, data.name2);
+  }
+}
+
     if (data.startDate) { currentStartDateStr = data.startDate; tickLoveCounter(); }
     if (data.musicUrl && data.musicUrl !== currentMusicUrl) {
       currentMusicUrl = data.musicUrl;
