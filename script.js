@@ -2658,84 +2658,113 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
   let pendingCustomHero = '';
 
   function enhanceCreateModal() {
-    const submitBtn = Array.from(document.querySelectorAll('button')).find(
-      (b) => b.textContent.includes('Tạo không gian kỷ niệm')
-    );
-    if (!submitBtn || document.getElementById('customTitlesBox')) return;
+  const submitBtn = document.getElementById('setupSubmitBtn');
+  const modalForm = document.getElementById('setupCoupleForm');
+  const purposeRow = document.getElementById('purposePicker');
+  if (!submitBtn || !modalForm || !purposeRow || document.getElementById('customTitlesBox')) return;
 
-    const modalForm = submitBtn.parentElement;
+  // Thêm nút "◈ Bản thân" vào hàng chọn mục đích (lưới 2x2)
+  const familyBtn = purposeRow.querySelector('[data-val="family"]');
+  if (familyBtn && !purposeRow.querySelector('[data-val="personal"]')) {
+    purposeRow.style.gridTemplateColumns = 'repeat(2, 1fr)';
 
-    // Thêm nút "✦ Bản thân" vào hàng chọn mục đích
-    const familyBtn = Array.from(modalForm.querySelectorAll('button')).find(
-      (b) => b.textContent.includes('Gia đình')
-    );
-    if (familyBtn && familyBtn.parentElement && !modalForm.querySelector('[data-purpose="personal"]')) {
-      const purposeRow = familyBtn.parentElement;
-      purposeRow.classList.add('purpose-grid-4');
+    const personalBtn = familyBtn.cloneNode(true);
+    personalBtn.setAttribute('data-val', 'personal');
+    personalBtn.textContent = '◈ Bản thân';
+    personalBtn.classList.remove('active');
+    personalBtn.style.border = '1px solid var(--th-border)';
+    personalBtn.style.background = 'var(--th-card)';
+    personalBtn.style.color = 'var(--th-text)';
+    purposeRow.appendChild(personalBtn);
 
-      const personalBtn = familyBtn.cloneNode(true);
-      personalBtn.setAttribute('data-purpose', 'personal');
-      personalBtn.textContent = '✦ Bản thân';
-      personalBtn.classList.remove('active', 'selected');
-      purposeRow.appendChild(personalBtn);
+    const updatePersonalUI = (isPersonal) => {
+      const titleEl = document.getElementById('setupModalTitle');
+      const famBox = document.getElementById('familySubPicker');
+      const name2Input = document.getElementById('setupName2');
+      const name2Group = name2Input ? name2Input.closest('.form-group') : null;
+      const c1 = document.getElementById('initCoverTitleInput');
+      const c2 = document.getElementById('initHeroTitleInput');
 
-      // Đồng bộ trạng thái chọn giữa 4 nút mục đích
-      const allPurposeBtns = Array.from(purposeRow.querySelectorAll('button'));
-      allPurposeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          allPurposeBtns.forEach((b) => b.classList.remove('active', 'selected'));
-          btn.classList.add('active');
-          const isPersonal = btn === personalBtn;
-          const labels = modalForm.querySelectorAll('label');
-          if (labels[0]) labels[0].textContent = isPersonal ? 'Tên của bạn' : 'Tên của bạn';
-          if (labels[1]) labels[1].textContent = isPersonal ? 'Biệt danh / Khẩu hiệu riêng' : 'Tên người ấy';
-        });
-      });
-    }
-
-    // Chèn 2 ô nhập Tiêu đề 1 (30 ký tự) và Tiêu đề 2 (42 ký tự) ngay trên ô Mật khẩu quản trị
-    const inputs = modalForm.querySelectorAll('input');
-    const pinInput = inputs[inputs.length - 1];
-    const targetAnchor = pinInput ? (pinInput.previousElementSibling || pinInput) : submitBtn;
-
-    const box = document.createElement('div');
-    box.id = 'customTitlesBox';
-    box.className = 'custom-titles-box';
-    box.innerHTML =
-      '<div class="ct-field">' +
-        '<div class="ct-head"><label for="initCoverTitleInput">Tiêu đề trang bìa (tùy chọn)</label><span id="initCoverCount">0/30</span></div>' +
-        '<input type="text" id="initCoverTitleInput" maxlength="30" placeholder="Mặc định: Good Times, Crazy Friends.">' +
-      '</div>' +
-      '<div class="ct-field">' +
-        '<div class="ct-head"><label for="initHeroTitleInput">Tiêu đề trang kỷ niệm (tùy chọn)</label><span id="initHeroCount">0/42</span></div>' +
-        '<input type="text" id="initHeroTitleInput" maxlength="42" placeholder="Mặc định: Những khoảnh khắc không thể quên">' +
-      '</div>';
-
-    modalForm.insertBefore(box, targetAnchor);
-
-    const c1 = document.getElementById('initCoverTitleInput');
-    const c2 = document.getElementById('initHeroTitleInput');
-    c1.addEventListener('input', () => {
-      document.getElementById('initCoverCount').textContent = c1.value.length + '/30';
-      pendingCustomCover = c1.value.trim();
-    });
-    c2.addEventListener('input', () => {
-      document.getElementById('initHeroCount').textContent = c2.value.length + '/42';
-      pendingCustomHero = c2.value.trim();
-    });
-
-    // Ghi nhận lựa chọn "Bản thân" & 2 tiêu đề trước khi gửi tạo phòng lên Firebase
-    submitBtn.addEventListener('click', () => {
-      pendingCustomCover = c1.value.trim();
-      pendingCustomHero = c2.value.trim();
-      const personalActive = modalForm.querySelector('[data-purpose="personal"].active');
-      if (personalActive) {
+      if (isPersonal) {
         window.__selectedPersonalPurpose = true;
+        if (titleEl) titleEl.textContent = 'Khởi tạo không gian Bản thân ◈';
+        if (famBox) famBox.style.display = 'none';
+        if (name2Group) name2Group.style.display = 'none';
+        if (name2Input) {
+          name2Input.required = false;
+          name2Input.value = 'Me';
+        }
+        if (c1) c1.placeholder = 'Mặc định: Every *chapter* of me';
+        if (c2) c2.placeholder = 'Mặc định: Góc *kỷ niệm* của tôi';
       } else {
         window.__selectedPersonalPurpose = false;
+        if (name2Group) name2Group.style.display = '';
+        if (name2Input) {
+          name2Input.required = true;
+          if (name2Input.value === 'Me') name2Input.value = '';
+        }
+        if (c1) c1.placeholder = 'Mặc định: Good Times, Crazy Friends.';
+        if (c2) c2.placeholder = 'Mặc định: Những khoảnh khắc không thể quên';
       }
-    }, true);
+    };
+
+    personalBtn.addEventListener('click', () => {
+      purposeRow.querySelectorAll('.purpose-opt').forEach((b) => {
+        const active = b === personalBtn;
+        b.classList.toggle('active', active);
+        b.style.border = active ? '1.5px solid var(--th-accent)' : '1px solid var(--th-border)';
+        b.style.background = active ? 'var(--th-soft)' : 'var(--th-card)';
+        b.style.color = active ? 'var(--th-accent)' : 'var(--th-text)';
+      });
+      updatePersonalUI(true);
+    });
+
+    purposeRow.querySelectorAll('.purpose-opt').forEach((btn) => {
+      if (btn !== personalBtn) {
+        btn.addEventListener('click', () => updatePersonalUI(false));
+      }
+    });
   }
+
+  // Chèn 2 ô nhập Tiêu đề 1 (30 ký tự) và Tiêu đề 2 (42 ký tự) ngay trên ô Mật khẩu quản trị
+  const inputs = modalForm.querySelectorAll('input');
+  const pinInput = inputs[inputs.length - 1];
+  const targetAnchor = pinInput ? (pinInput.previousElementSibling || pinInput) : submitBtn;
+
+  const box = document.createElement('div');
+  box.id = 'customTitlesBox';
+  box.className = 'custom-titles-box';
+  box.innerHTML =
+    '<div class="ct-field">' +
+      '<div class="ct-head"><label for="initCoverTitleInput">Tiêu đề trang bìa (tùy chọn)</label><span id="initCoverCount">0/30</span></div>' +
+      '<input type="text" id="initCoverTitleInput" maxlength="30" placeholder="Mặc định: Good Times, Crazy Friends.">' +
+    '</div>' +
+    '<div class="ct-field">' +
+      '<div class="ct-head"><label for="initHeroTitleInput">Tiêu đề trang kỷ niệm (tùy chọn)</label><span id="initHeroCount">0/42</span></div>' +
+      '<input type="text" id="initHeroTitleInput" maxlength="42" placeholder="Mặc định: Những khoảnh khắc không thể quên">' +
+    '</div>';
+
+  modalForm.insertBefore(box, targetAnchor);
+
+  const c1 = document.getElementById('initCoverTitleInput');
+  const c2 = document.getElementById('initHeroTitleInput');
+  c1.addEventListener('input', () => {
+    document.getElementById('initCoverCount').textContent = c1.value.length + '/30';
+    pendingCustomCover = c1.value.trim();
+  });
+  c2.addEventListener('input', () => {
+    document.getElementById('initHeroCount').textContent = c2.value.length + '/42';
+    pendingCustomHero = c2.value.trim();
+  });
+
+  // Ghi nhận lựa chọn "Bản thân" & 2 tiêu đề trước khi gửi tạo phòng lên Firebase
+  submitBtn.addEventListener('click', () => {
+    pendingCustomCover = c1.value.trim();
+    pendingCustomHero = c2.value.trim();
+    const personalActive = purposeRow.querySelector('[data-val="personal"].active');
+    window.__selectedPersonalPurpose = Boolean(personalActive);
+  }, true);
+}
 
   // Tự động gắn thêm customCoverTitle, customHeroTitle và purpose='personal' khi tạo phòng mới trên Firebase
   if (typeof db !== 'undefined' && db && db.collection) {
