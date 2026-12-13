@@ -118,8 +118,17 @@ const PURPOSE_TEMPLATES = {
     coverTitle: 'Our Home,<br><em>Our Little World.</em>',
     coverTag: 'HÀNH TRÌNH YÊU THƯƠNG CỦA GIA ĐÌNH',
     heroEyebrow: 'OUR FAMILY CHRONICLE',
-    heroTitle: 'Từng <em>dấu chân</em> lớn khôn mỗi ngày',
+        heroTitle: 'Từng <em>dấu chân</em> lớn khôn mỗi ngày',
     ending: 'Gia đình là nơi bình yên nhất để trở về... ⌂'
+  },
+  personal: {
+    icon: '◈',
+    eyebrow: 'NHẬT KÝ THANH XUÂN CÁ NHÂN',
+    coverTitle: 'Every <em>chapter</em> of me',
+    coverTag: 'LƯU GIỮ TỪNG MẢNH GHÉP CỦA RIÊNG TÔI',
+    heroEyebrow: 'MY PERSONAL ARCHIVE',
+    heroTitle: 'Góc <em>kỷ niệm</em> của tôi',
+    ending: 'Mỗi ngày trôi qua đều là một chương đáng nhớ... ◈'
   }
 };
 
