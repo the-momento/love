@@ -1921,7 +1921,7 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
   if (eyebrow) eyebrow.textContent = 'THE MOMENTO · ARCHIVE STUDIO';
   if (title) title.innerHTML = 'Lưu giữ những kỷ niệm,<br><em>của riêng bạn.</em>';
   if (note) note.textContent = 'Không gian lưu trữ kỷ niệm trực tuyến tinh tế dành cho bản thân, gia đình, tình yêu, bạn bè.';
-  if (footerTag) footerTag.textContent = 'GIA ĐÌNH · TÌNH YÊU · BẠN BÈ';
+  if (footerTag) footerTag.textContent = 'BẢN THÂN · GIA ĐÌNH · TÌNH YÊU · BẠN BÈ';
 
   function getSetupBackdrop() {
     const closeBtn = document.getElementById('closeSetupBtn');
