@@ -2845,28 +2845,31 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
     extended: 'Cùng lưu giữ những<em> tháng năm sum vầy</em>'
   };
 
-  function applyCustomTitlesDirect(t1, t2) {
-    const coverEl = document.querySelector('.cover-title');
-    if (coverEl && t1) {
-      coverEl.innerHTML = formatUserTypedTitle(t1);
+ function applyCustomTitlesDirect(t1, t2) {
+  const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) || {};
+  const purpose = cfg.purpose || 'love';
+  const tier = cfg.tier || 'basic';
+
+  const coverEl = document.querySelector('.cover-title');
+  if (coverEl) {
+    if (t1 && t1.trim()) {
+      coverEl.innerHTML = formatUserTypedTitle(t1.trim());
+    } else if (purpose === 'personal') {
+      coverEl.innerHTML = 'Every <em>chapter</em> of me';
     }
-
-    const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) || {};
-    const purpose = cfg.purpose || 'love';
-    const tier = cfg.tier || 'basic';
-
-        const heroEl = document.querySelector('.memories-title');
-
-
-    if (!heroEl) return;
-
-    if (t2 && t2.trim()) {
-      heroEl.innerHTML = formatUserTypedTitle(t2.trim());
-        } else if (purpose !== 'friends' && DEFAULT_HERO_HTML[tier]) {
-      heroEl.innerHTML = DEFAULT_HERO_HTML[tier];
-    }
-
   }
+
+  const heroEl = document.querySelector('.memories-title');
+  if (!heroEl) return;
+
+  if (t2 && t2.trim()) {
+    heroEl.innerHTML = formatUserTypedTitle(t2.trim());
+  } else if (purpose === 'personal') {
+    heroEl.innerHTML = 'Góc <em>kỷ niệm</em> của tôi';
+  } else if (purpose !== 'friends' && DEFAULT_HERO_HTML[tier]) {
+    heroEl.innerHTML = DEFAULT_HERO_HTML[tier];
+  }
+}
 
   setInterval(() => {
     const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) || null;
