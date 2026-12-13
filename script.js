@@ -2685,9 +2685,14 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
       const c1 = document.getElementById('initCoverTitleInput');
       const c2 = document.getElementById('initHeroTitleInput');
 
-      if (isPersonal) {
+           if (isPersonal) {
         window.__selectedPersonalPurpose = true;
-        if (titleEl) titleEl.textContent = 'Khởi tạo không gian Bản thân ◈';
+        if (titleEl) titleEl.textContent = 'Không gian Bản thân ◈';
+        const l1 = document.getElementById('setupLabel1');
+        const i1 = document.getElementById('setupName1');
+        if (l1) l1.textContent = 'Tên của bạn';
+        if (i1) i1.placeholder = 'Ví dụ: Minh Anh';
+
         if (famBox) famBox.style.display = 'none';
         if (name2Group) name2Group.style.display = 'none';
         if (name2Input) {
