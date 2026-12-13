@@ -47,15 +47,15 @@ function applyRoomConfig(rawData = {}) {
   document.body.setAttribute('data-tier', currentRoomConfig.tier);
   document.body.setAttribute('data-skin', currentRoomConfig.skin);
 
-     // Chỉ đổi 6 logo tròn khi đang mở link phòng kỷ niệm (?id=...), trang chủ giữ nguyên logo.png
+      // Chỉ đổi 6 logo tròn khi đang mở link phòng kỷ niệm (?id=...), trang chủ giữ nguyên logo.png
   if (typeof currentRoomId !== 'undefined' && currentRoomId) {
-    let logoFile = 'yeu.png';
-    if (currentRoomConfig.purpose === 'friends') logoFile = 'fr.png';
-    else if (currentRoomConfig.purpose === 'personal') logoFile = 'me.png';
+    let logoFile = 'logo/yeu.png';
+    if (currentRoomConfig.purpose === 'friends') logoFile = 'logo/fr.png';
+    else if (currentRoomConfig.purpose === 'personal') logoFile = 'logo/me.png';
     else if (currentRoomConfig.purpose === 'family') {
-      if (currentRoomConfig.tier === 'baby') logoFile = 'be.png';
-      else if (currentRoomConfig.tier === 'extended') logoFile = 'biggd.png';
-      else logoFile = 'gdnho.png';
+      if (currentRoomConfig.tier === 'baby') logoFile = 'logo/be.png';
+      else if (currentRoomConfig.tier === 'extended') logoFile = 'logo/biggd.png';
+      else logoFile = 'logo/gdnho.png';
     }
 
     document.querySelectorAll("link[rel*='icon']").forEach((el) => el.remove());
@@ -65,6 +65,7 @@ function applyRoomConfig(rawData = {}) {
     newFav.href = logoFile + '?v=3';
     document.head.appendChild(newFav);
   }
+
 
 
 
