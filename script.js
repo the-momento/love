@@ -2783,9 +2783,28 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
   }
 
   // Chèn 2 ô nhập Tiêu đề 1 (30 ký tự) và Tiêu đề 2 (42 ký tự) ngay trên ô Mật khẩu quản trị
-  const inputs = modalForm.querySelectorAll('input');
-  const pinInput = inputs[inputs.length - 1];
-  const targetAnchor = pinInput ? (pinInput.previousElementSibling || pinInput) : submitBtn;
+ const pinInput = document.getElementById('setupPin') || modalForm.querySelector('input[type="password"]') || modalForm.querySelectorAll('input')[modalForm.querySelectorAll('input').length - 1];
+const pinGroup = pinInput ? pinInput.closest('.form-group') : null;
+const targetAnchor = (pinGroup && pinGroup.parentNode === modalForm) ? pinGroup : submitBtn;
+
+const box = document.createElement('div');
+box.id = 'customTitlesBox';
+box.className = 'custom-titles-box';
+box.innerHTML =
+  '<div class="ct-field">' +
+    '<div class="ct-head"><label for="initCoverTitleInput">Tiêu đề trang bìa (tùy chọn)</label><span id="initCoverCount">0/30</span></div>' +
+    '<input type="text" id="initCoverTitleInput" maxlength="30" placeholder="Mặc định: Good Times, Crazy Friends.">' +
+  '</div>' +
+  '<div class="ct-field">' +
+    '<div class="ct-head"><label for="initHeroTitleInput">Tiêu đề trang kỷ niệm (tùy chọn)</label><span id="initHeroCount">0/42</span></div>' +
+    '<input type="text" id="initHeroTitleInput" maxlength="42" placeholder="Mặc định: Những khoảnh khắc không thể quên">' +
+  '</div>';
+
+if (targetAnchor && targetAnchor.parentNode === modalForm) {
+  modalForm.insertBefore(box, targetAnchor);
+} else {
+  modalForm.appendChild(box);
+}
 
   const box = document.createElement('div');
   box.id = 'customTitlesBox';
