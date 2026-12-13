@@ -64,7 +64,7 @@ function applyRoomConfig(rawData = {}) {
   newFav.type = 'image/png';
   newFav.href = logoFile + '?v=2';
   document.head.appendChild(newFav);
-
+}
 
 
 applyRoomConfig();
