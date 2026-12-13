@@ -191,6 +191,8 @@ function applyCoupleNames(name1, name2) {
     iconSpan.textContent = tpl.icon;
     topbarNamesEl.appendChild(iconSpan);
     topbarNamesEl.appendChild(document.createTextNode(' ' + name2));
+        document.title = name1 + ' ' + tpl.icon + ' ' + name2 + ' — The Momento';
+
   }
 }
 
