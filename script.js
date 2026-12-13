@@ -2701,7 +2701,7 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
 
            if (isPersonal) {
         window.__selectedPersonalPurpose = true;
-        if (titleEl) titleEl.textContent = 'Khởi tạo nhật ký bản thân ◈';
+        if (titleEl) titleEl.textContent = 'Khởi tạo nhật ký bản thân◈';
         const l1 = document.getElementById('setupLabel1');
         const i1 = document.getElementById('setupName1');
         if (l1) l1.textContent = 'Tên của bạn';
