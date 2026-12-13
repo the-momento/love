@@ -138,9 +138,9 @@ body.story-open { overflow-y: auto !important; height: auto !important; touch-ac
 }
 
 .topbar-names {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 20px;
+  font-family: 'Be Vietnam Pro', var(--font-sans), sans-serif;
+  font-style: normal;
+  font-size: 18px;
   font-weight: 600;
   color: var(--th-text);
   white-space: nowrap;
@@ -148,7 +148,8 @@ body.story-open { overflow-y: auto !important; height: auto !important; touch-ac
   text-overflow: ellipsis;
 }
 
-.topbar-names span { font-style: normal; font-size: 16px; color: var(--th-accent); margin: 0 8px; }
+.topbar-names span { font-style: normal; font-size: 17px; color: var(--th-accent); margin: 0 6px; }
+
 .topbar-controls { display: flex; align-items: center; gap: 6px; }
 
 .music-btn, .ambient-toggle-btn {
