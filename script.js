@@ -554,11 +554,16 @@ function tickLoveCounter() {
     headerText = '⌂ Tổ ấm bên nhau ⌂';
     summaryPrefix = 'Gia đình hạnh phúc ';
     summaryMid = ' ngày kể từ ';
-  } else if (cfg.purpose === 'friends') {
+    } else if (cfg.purpose === 'friends') {
     headerText = isCountdown ? '✦ Đếm ngược tới sự kiện ✦' : '✦ Thanh xuân bên nhau ✦';
     summaryPrefix = isCountdown ? 'Còn ' : 'Cùng nhau lưu giữ ';
     summaryMid = isCountdown ? ' ngày nữa tới ' : ' ngày thanh xuân từ ';
+  } else if (cfg.purpose === 'personal') {
+    headerText = '◈ NHẬT KÝ CỦA RIÊNG TÔI ◈';
+    summaryPrefix = 'Từng khoảnh khắc tròn ';
+    summaryMid = ' ngày kể từ ';
   }
+
 
 
   if (titleEl) titleEl.textContent = headerText;
