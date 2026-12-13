@@ -772,15 +772,8 @@ if (roomRef) {
     if (data.adminPin) activeAdminPin = data.adminPin;
     isHighQualityRoom = Boolean(data.highQuality);
     applyRoomConfig(data);
-   if (data.name1) {
-  if (currentRoomConfig.purpose === 'personal') {
-    const brandEl = document.getElementById('coupleNames');
-    if (brandEl) brandEl.textContent = data.name1;
-    document.title = data.name1 + ' — The Momento';
-  } else if (data.name2) {
-    applyCoupleNames(data.name1, data.name2);
-  }
-}
+   if (data.name1) applyCoupleNames(data.name1, data.name2 || 'Me');
+
 
     if (data.startDate) { currentStartDateStr = data.startDate; tickLoveCounter(); }
     if (data.musicUrl && data.musicUrl !== currentMusicUrl) {
