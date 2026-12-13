@@ -174,10 +174,14 @@ function applyCoupleNames(name1, name2) {
   if (!topbarNamesEl) return;
 
   if (p === 'personal') {
-    topbarNamesEl.textContent = name1 || '';
+    topbarNamesEl.innerHTML = '';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = name1 || '';
+    topbarNamesEl.appendChild(nameSpan);
     document.title = (name1 || 'My Space') + ' — The Momento';
     return;
   }
+
 
   const tpl = PURPOSE_TEMPLATES[p] || PURPOSE_TEMPLATES.love;
   if (name1 && name2) {
