@@ -170,10 +170,17 @@ function applyPurposeTexts() {
 function applyCoupleNames(name1, name2) {
   applyPurposeTexts();
   const p = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig.purpose) || 'love';
+  const topbarNamesEl = document.querySelector('.topbar-names');
+  if (!topbarNamesEl) return;
+
+  if (p === 'personal') {
+    topbarNamesEl.textContent = name1 || '';
+    document.title = (name1 || 'My Space') + ' — The Momento';
+    return;
+  }
 
   const tpl = PURPOSE_TEMPLATES[p] || PURPOSE_TEMPLATES.love;
-  const topbarNamesEl = document.querySelector('.topbar-names');
-  if (topbarNamesEl && name1 && name2) {
+  if (name1 && name2) {
     topbarNamesEl.innerHTML = '';
     topbarNamesEl.appendChild(document.createTextNode(name1 + ' '));
     const iconSpan = document.createElement('span');
@@ -182,6 +189,7 @@ function applyCoupleNames(name1, name2) {
     topbarNamesEl.appendChild(document.createTextNode(' ' + name2));
   }
 }
+
 
 
 function enterStoryScreen() {
@@ -3012,19 +3020,28 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
       });
     }
 
-    const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) || {};
-    const namesText = (document.querySelector('.topbar-names')?.textContent || '').split(/[♥✦⌂]/);
-    document.getElementById('editName1Input').value = (namesText[0] || '').trim();
-    document.getElementById('editName2Input').value = (namesText[1] || '').trim();
+      const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) || {};
+  const isPersonal = cfg.purpose === 'personal';
+  const namesText = (document.querySelector('.topbar-names')?.textContent || '').split(/[♥✦⌂]/);
+  const n1Input = document.getElementById('editName1Input');
+  const n2Input = document.getElementById('editName2Input');
+  const n1Group = n1Input?.closest('.ct-field');
+  const n2Group = n2Input?.closest('.ct-field');
 
-    const ec1 = document.getElementById('editCoverTitleInput');
-    const ec2 = document.getElementById('editHeroTitleInput');
-    ec1.value = cfg.customCoverTitle || '';
-    ec2.value = cfg.customHeroTitle || '';
-    document.getElementById('editCoverCount').textContent = ec1.value.length + '/30';
-    document.getElementById('editHeroCount').textContent = ec2.value.length + '/42';
-    document.getElementById('editTextsPinInput').value = '';
-    modal.classList.add('is-open');
+  if (n1Input) n1Input.value = (namesText[0] || '').trim();
+  if (n2Input) n2Input.value = isPersonal ? 'Me' : (namesText[1] || '').trim();
+  if (n1Group) n1Group.querySelector('label').textContent = isPersonal ? 'Tên hiển thị' : 'Tên hiển thị 1';
+  if (n2Group) n2Group.style.display = isPersonal ? 'none' : '';
+
+  const ec1 = document.getElementById('editCoverTitleInput');
+  const ec2 = document.getElementById('editHeroTitleInput');
+  ec1.value = cfg.customCoverTitle || '';
+  ec2.value = cfg.customHeroTitle || '';
+  document.getElementById('editCoverCount').textContent = ec1.value.length + '/30';
+  document.getElementById('editHeroCount').textContent = ec2.value.length + '/42';
+  document.getElementById('editTextsPinInput').value = '';
+  modal.classList.add('is-open');
+
   }
 
   setInterval(injectEditTitlesInMenu, 600);
