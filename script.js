@@ -2806,22 +2806,7 @@ if (targetAnchor && targetAnchor.parentNode === modalForm) {
   modalForm.appendChild(box);
 }
 
-  const box = document.createElement('div');
-  box.id = 'customTitlesBox';
-  box.className = 'custom-titles-box';
-  box.innerHTML =
-    '<div class="ct-field">' +
-      '<div class="ct-head"><label for="initCoverTitleInput">Tiêu đề trang bìa (tùy chọn)</label><span id="initCoverCount">0/30</span></div>' +
-      '<input type="text" id="initCoverTitleInput" maxlength="30" placeholder="Mặc định: Good Times, Crazy Friends.">' +
-    '</div>' +
-    '<div class="ct-field">' +
-      '<div class="ct-head"><label for="initHeroTitleInput">Tiêu đề trang kỷ niệm (tùy chọn)</label><span id="initHeroCount">0/42</span></div>' +
-      '<input type="text" id="initHeroTitleInput" maxlength="42" placeholder="Mặc định: Những khoảnh khắc không thể quên">' +
-    '</div>';
-
-  modalForm.insertBefore(box, targetAnchor);
-
-  const c1 = document.getElementById('initCoverTitleInput');
+   const c1 = document.getElementById('initCoverTitleInput');
   const c2 = document.getElementById('initHeroTitleInput');
   c1.addEventListener('input', () => {
     document.getElementById('initCoverCount').textContent = c1.value.length + '/30';
