@@ -204,25 +204,27 @@
           card.innerHTML =
             '<div class="room-top">' +
               '<div class="room-info">' +
-                '<h3>' + (room.name1 || '?') + ' · ' + (room.name2 || '?') + '</h3>' +
-                '<div class="room-meta">Mã: <strong>' + room.id + '</strong> · Tạo: ' + createdStr + ' · PIN khách: <strong>' + (room.adminPin || 'Trống') + '</strong></div>' +
-                '<div class="badge-row"><span class="badge">Giao diện: ' + skinText + '</span></div>' +
-              '</div>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
-                '<a class="btn btn-primary" href="' + fullLink + '" target="_blank">Mở trang</a>' +
-                '<button type="button" class="btn copy-btn">Copy link</button>' +
-                '<button type="button" class="btn edit-btn">Đổi tên / Pass</button>' +
-                '<button type="button" class="btn btn-danger del-btn">Xóa hẳn</button>' +
-              '</div>' +
-            '</div>' +
-                     '<div class="room-controls">' +
-            '<select class="mode-select" title="Chuyển đổi hành trình không mất ảnh">' +
-              '<option value="love:basic"' + (modeVal === 'love:basic' ? ' selected' : '') + '>♥ Tình yêu</option>' +
-              '<option value="friends:basic"' + (modeVal === 'friends:basic' ? ' selected' : '') + '>✦ Bạn bè</option>' +
-              '<option value="family:married"' + (modeVal === 'family:married' ? ' selected' : '') + '>⌂ Tổ ấm nhỏ</option>' +
-              '<option value="family:baby"' + (modeVal === 'family:baby' ? ' selected' : '') + '>🍼 Nhật ký Bé</option>' +
-              '<option value="family:extended"' + (modeVal === 'family:extended' ? ' selected' : '') + '>❖ Đại gia đình</option>' +
-            '</select>' +
+                          '<h3>' + (room.purpose === 'personal' ? (room.name1 || '?') : ((room.name1 || '?') + ' · ' + (room.name2 || '?'))) + '</h3>' +
+          '<div class="room-meta">Mã: <strong>' + room.id + '</strong> · Tạo: ' + createdStr + ' · PIN khách: <strong>' + (room.adminPin || 'Trống') + '</strong></div>' +
+          '<div class="badge-row"><span class="badge">Giao diện: ' + skinText + '</span></div>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          '<a class="btn btn-primary" href="' + fullLink + '" target="_blank">Mở trang</a>' +
+          '<button type="button" class="btn copy-btn">Copy link</button>' +
+          '<button type="button" class="btn edit-btn">Đổi tên / Pass</button>' +
+          '<button type="button" class="btn btn-danger del-btn">Xóa hẳn</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="room-controls">' +
+        '<select class="mode-select" title="Chuyển đổi hành trình không mất ảnh">' +
+          '<option value="love:basic"' + (modeVal === 'love:basic' ? ' selected' : '') + '>♥ Tình yêu</option>' +
+          '<option value="friends:basic"' + (modeVal === 'friends:basic' ? ' selected' : '') + '>✦ Bạn bè</option>' +
+          '<option value="family:married"' + (modeVal === 'family:married' ? ' selected' : '') + '>⌂ Tổ ấm nhỏ</option>' +
+          '<option value="family:baby"' + (modeVal === 'family:baby' ? ' selected' : '') + '>👣 Nhật ký Bé</option>' +
+          '<option value="family:extended"' + (modeVal === 'family:extended' ? ' selected' : '') + '>❖ Đại gia đình</option>' +
+          '<option value="personal:basic"' + (modeVal === 'personal:basic' ? ' selected' : '') + '>◈ Bản thân</option>' +
+        '</select>' +
+
             
             '<label class="hq-toggle' + (allowSkins ? ' is-vip' : '') + '" title="Tích để cho phép khách đổi cả 13 giao diện">' +
               '<input type="checkbox" class="skin-chk"' + (allowSkins ? ' checked' : '') + ' /> 13 giao diện' +
