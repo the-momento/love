@@ -184,9 +184,7 @@ function applyCoupleNames(name1, name2) {
     document.title = (name1 || 'My Space') + ' — The Momento';
     return;
   }
-
-
-  const tpl = PURPOSE_TEMPLATES[p] || PURPOSE_TEMPLATES.love;
+   const tpl = PURPOSE_TEMPLATES[p] || PURPOSE_TEMPLATES.love;
   if (name1 && name2) {
     topbarNamesEl.innerHTML = '';
     topbarNamesEl.appendChild(document.createTextNode(name1 + ' '));
@@ -194,11 +192,13 @@ function applyCoupleNames(name1, name2) {
     iconSpan.textContent = tpl.icon;
     topbarNamesEl.appendChild(iconSpan);
     topbarNamesEl.appendChild(document.createTextNode(' ' + name2));
-        document.title = name1 + ' ' + tpl.icon + ' ' + name2 + ' — The Momento';
-
+    document.title = name1 + ' ' + tpl.icon + ' ' + name2 + ' – The Momento';
+  } else if (name1) {
+    topbarNamesEl.innerHTML = '';
+    topbarNamesEl.appendChild(document.createTextNode(name1));
+    document.title = name1 + ' – The Momento';
   }
 }
-
 
 
 function enterStoryScreen() {
@@ -2914,19 +2914,17 @@ if (targetAnchor && targetAnchor.parentNode === modalForm) {
 
     return safe;
   }
-
-
   // Câu mặc định gắn sẵn <em> cố định cho từng gói (không ảnh hưởng khi khách gõ chữ mới)
   const DEFAULT_HERO_HTML = {
     basic: 'Vài <em>kỷ niệm</em> của hai bọn mình',
     married: 'Cùng đi qua những<em> tháng năm hạnh phúc</em>',
     extended: 'Cùng lưu giữ những<em> tháng năm sum vầy</em>'
   };
-
  function applyCustomTitlesDirect(t1, t2) {
   const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) || {};
   const purpose = cfg.purpose || 'love';
   const tier = cfg.tier || 'basic';
+  const tpl = (typeof PURPOSE_TEMPLATES !== 'undefined' && PURPOSE_TEMPLATES[purpose]) || PURPOSE_TEMPLATES.love;
 
   const coverEl = document.querySelector('.cover-title');
   if (coverEl) {
@@ -2934,20 +2932,25 @@ if (targetAnchor && targetAnchor.parentNode === modalForm) {
       coverEl.innerHTML = formatUserTypedTitle(t1.trim());
     } else if (purpose === 'personal') {
       coverEl.innerHTML = 'Every <em>chapter</em> of me';
+    } else {
+      coverEl.innerHTML = tpl.coverTitle;
     }
   }
-
   const heroEl = document.querySelector('.memories-title');
   if (!heroEl) return;
-
   if (t2 && t2.trim()) {
     heroEl.innerHTML = formatUserTypedTitle(t2.trim());
   } else if (purpose === 'personal') {
     heroEl.innerHTML = 'Góc <em>kỷ niệm</em> của tôi';
+  } else if (purpose === 'family' && tier === 'baby') {
+    heroEl.innerHTML = 'Từng <em>dấu chân</em> lớn khôn mỗi ngày';
   } else if (purpose !== 'friends' && DEFAULT_HERO_HTML[tier]) {
     heroEl.innerHTML = DEFAULT_HERO_HTML[tier];
+  } else {
+    heroEl.innerHTML = tpl.heroTitle;
   }
 }
+
 
   setInterval(() => {
     const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) || null;
@@ -2978,14 +2981,12 @@ if (targetAnchor && targetAnchor.parentNode === modalForm) {
           '<button type="button" id="saveEditTextsBtn" class="et-save-btn">Lưu thay đổi</button>' +
         '</div>';
       document.body.appendChild(modal);
-
       document.getElementById('closeEditTextsBtn').addEventListener('click', () => {
         modal.classList.remove('is-open');
       });
       modal.addEventListener('click', (e) => {
         if (e.target === modal) modal.classList.remove('is-open');
       });
-
       const ec1 = document.getElementById('editCoverTitleInput');
       const ec2 = document.getElementById('editHeroTitleInput');
       ec1.addEventListener('input', () => {
@@ -2994,51 +2995,60 @@ if (targetAnchor && targetAnchor.parentNode === modalForm) {
       ec2.addEventListener('input', () => {
         document.getElementById('editHeroCount').textContent = ec2.value.length + '/42';
       });
-
       document.getElementById('saveEditTextsBtn').addEventListener('click', async function () {
         const pin = document.getElementById('editTextsPinInput').value.trim();
         if (typeof activeAdminPin !== 'undefined' && activeAdminPin && pin !== activeAdminPin) {
           alert('Mật khẩu quản trị phòng chưa đúng!');
           return;
         }
-        const n1 = document.getElementById('editName1Input').value.trim();
-        const n2 = document.getElementById('editName2Input').value.trim();
-        const t1 = ec1.value.trim().slice(0, 30);
-        const t2 = ec2.value.trim().slice(0, 42);
+            const n1 = document.getElementById('editName1Input').value.trim();
+    const n2 = document.getElementById('editName2Input').value.trim();
+    if (!n1) {
+      alert('Tên hiển thị 1 không được để trống!');
+      return;
+    }
+    const t1 = ec1.value.trim().slice(0, 30);
+    const t2 = ec2.value.trim().slice(0, 42);
 
-        const updateData = {
-          customCoverTitle: t1,
-          customHeroTitle: t2
-        };
-        if (n1) updateData.name1 = n1;
-        if (n2) updateData.name2 = n2;
+    const updateData = {
+      name1: n1,
+      name2: n2,
+      customCoverTitle: t1,
+      customHeroTitle: t2
+    };
 
-                if (typeof roomRef !== 'undefined' && roomRef) {
-          this.textContent = 'Đang lưu...';
-          try {
-            await roomRef.update(updateData);
-            if (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) {
-              currentRoomConfig.customCoverTitle = t1;
-              currentRoomConfig.customHeroTitle = t2;
-            }
-            applyCustomTitlesDirect(t1, t2);
-            modal.classList.remove('is-open');
-          } catch (err) {
-            alert('Không lưu được: ' + err.message);
-          } finally {
-            this.textContent = 'Lưu thay đổi';
-          }
-        } else {
-          if (typeof currentRoomConfig !== 'undefined') {
-            currentRoomConfig.customCoverTitle = t1;
-            currentRoomConfig.customHeroTitle = t2;
-            applyRoomConfig(currentRoomConfig);
-          }
-          if (n1 && n2 && typeof applyCoupleNames === 'function') applyCoupleNames(n1, n2);
-          applyCustomTitlesDirect(t1, t2);
-          modal.classList.remove('is-open');
+    if (typeof roomRef !== 'undefined' && roomRef) {
+      this.textContent = 'Đang lưu...';
+      try {
+        await roomRef.update(updateData);
+        if (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) {
+          currentRoomConfig.name1 = n1;
+          currentRoomConfig.name2 = n2;
+          currentRoomConfig.customCoverTitle = t1;
+          currentRoomConfig.customHeroTitle = t2;
         }
-      });
+        if (typeof applyCoupleNames === 'function') applyCoupleNames(n1, n2);
+        applyCustomTitlesDirect(t1, t2);
+        modal.classList.remove('is-open');
+      } catch (err) {
+        alert('Không lưu được: ' + err.message);
+      } finally {
+        this.textContent = 'Lưu thay đổi';
+      }
+    } else {
+      if (typeof currentRoomConfig !== 'undefined') {
+        currentRoomConfig.name1 = n1;
+        currentRoomConfig.name2 = n2;
+        currentRoomConfig.customCoverTitle = t1;
+        currentRoomConfig.customHeroTitle = t2;
+        applyRoomConfig(currentRoomConfig);
+      }
+      if (typeof applyCoupleNames === 'function') applyCoupleNames(n1, n2);
+      applyCustomTitlesDirect(t1, t2);
+      modal.classList.remove('is-open');
+    }
+  });
+
     }
 
       const cfg = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig) || {};
