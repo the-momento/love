@@ -155,17 +155,20 @@ const PURPOSE_TEMPLATES = {
 
 function applyPurposeTexts() {
   const p = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig.purpose) || 'love';
+  const customCover = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig.customCoverTitle) || '';
+  const customHero = (typeof currentRoomConfig !== 'undefined' && currentRoomConfig.customHeroTitle) || '';
 
   const tpl = PURPOSE_TEMPLATES[p] || PURPOSE_TEMPLATES.love;
   const setHtml = (sel, val) => { const el = document.querySelector(sel); if (el) el.innerHTML = val; };
   const setText = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
   setText('.eyebrow', tpl.eyebrow);
-  setHtml('.cover-title', tpl.coverTitle);
+  if (!customCover) setHtml('.cover-title', tpl.coverTitle);
   setText('.cover-footer-tag', tpl.coverTag);
   setText('.hero-eyebrow', tpl.heroEyebrow);
-  setHtml('.memories-title', tpl.heroTitle);
+  if (!customHero) setHtml('.memories-title', tpl.heroTitle);
   setText('.ending', tpl.ending);
 }
+
 
 function applyCoupleNames(name1, name2) {
   applyPurposeTexts();
