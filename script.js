@@ -1697,7 +1697,11 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
   function applyTheme(themeId) {
     const colorKeys = ['--th-bg', '--th-surface', '--th-card-top', '--th-card-bot', '--th-text', '--th-muted', '--th-accent', '--th-border'];
     if (!themeId || themeId === 'default') {
-      colorKeys.forEach((k) => document.documentElement.style.removeProperty(k));
+           colorKeys.forEach((k) => {
+        document.documentElement.style.removeProperty(k);
+        document.body.style.removeProperty(k);
+      });
+
       nameLabel.textContent = 'Màu mặc định theo giao diện';
       localStorage.setItem('memories_theme_id', 'default');
       swatchesBox.querySelectorAll('.theme-swatch').forEach((btn) => btn.classList.remove('active'));
