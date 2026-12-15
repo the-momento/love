@@ -3046,5 +3046,7 @@ if (targetAnchor && targetAnchor.parentNode === modalForm) {
   modal.classList.add('is-open');
 
   }
+  setInterval(injectEditTitlesInMenu, 500);
+})();
 
  
