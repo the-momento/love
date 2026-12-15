@@ -3102,3 +3102,49 @@ body[data-skin="magazine"] .memories-title {
   text-transform: uppercase;
   letter-spacing: 1px;
 }
+/* 1. Hiệu ứng nền tối mờ dần khi mở hộp thoại */
+.modal-overlay, #setupModal {
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease !important;
+}
+
+/* 2. Hiệu ứng khung hộp thoại nâng nhẹ và phóng to êm ái */
+#setupBox, .modal-box, .modal-content {
+  animation: modalSmoothAppear 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: height 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s ease;
+}
+
+@keyframes modalSmoothAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 3. Chuyển màu nút thẻ chính & nhánh con đồng điệu (không giật) */
+#setupBox button {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease !important;
+}
+
+#setupBox button:active {
+  transform: scale(0.97);
+}
+
+/* 4. Hiệu ứng nội dung & nhánh con lướt nhẹ khi đổi thẻ (Gia đình, Bản thân...) */
+.tab-fade-in {
+  animation: tabContentSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tabContentSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
