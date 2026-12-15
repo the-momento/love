@@ -595,7 +595,7 @@ body.has-custom-bg .memory-card { background: color-mix(in srgb, var(--th-surfac
     font-size: 10.5px !important;
   }
 }
-==
+/*==
    GIAI ĐOẠN 4 (BẢN HOÀN CHỈNH): TÁI CẤU TRÚC TOÀN DIỆN BỐ CỤC
    1. minimal: Cổ điển, trục dọc zic-zac 2 bên
    2. vibrant: Lookbook hiện đại (Hero chia 2 cột + Lưới Bento so le)
@@ -640,7 +640,7 @@ body.has-custom-bg .memory-card { background: color-mix(in srgb, var(--th-surfac
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-==
+/*==
    MẪU 2: VIBRANT (LOOKBOOK HIỆN ĐẠI — CHIA CỘT BẤT ĐỐI XỨNG)
    ========================================================= */
 body[data-skin="vibrant"] {
@@ -754,7 +754,7 @@ body[data-skin="vibrant"] .memory-card:nth-child(even) .memory-date-tag {
   }
 }
 
-==
+/*==
    MẪU 3: POLAROID (SỔ TAY SCRAPBOOK — BƯU THIẾP & ẢNH DÁN)
    ========================================================= */
 body[data-skin="polaroid"] {
@@ -885,7 +885,7 @@ body[data-skin="polaroid"] .memory-card:nth-child(even) .memory-date-tag {
     margin-right: auto;
   }
 }
-==
+/*==
    BỔ SUNG 7 TRƯỜNG PHÁI GIAO DIỆN MỚI (MẪU 4 ĐẾN MẪU 10)
    ========================================================= */
 
@@ -1177,7 +1177,7 @@ body[data-skin="grid"] .memory-caption {
   scrollbar-width: none;
 }
 .skin-switcher-bar::-webkit-scrollbar { display: none; }
-==
+/*==
    TỐI ƯU HIỂN THỊ ĐIỆN THOẠI (KHÔNG VUỐT NGANG + ẢNH RỘNG HƠN)
    ========================================================= */
 @media (max-width: 768px) {
@@ -1644,7 +1644,7 @@ body.loading-room.room-ready #cover .cover-inner {
     border-bottom: 1px solid var(--th-border, rgba(0, 0, 0, 0.08)) !important;
   }
 }
-==
+/*==
    BỔ SUNG 3 GIAO DIỆN ĐỘC BẢN MỚI (MẪU 11 ĐẾN MẪU 13)
    ========================================================= */
 
@@ -1766,7 +1766,7 @@ body[data-skin="magazine"] .memory-caption { border-top: none; padding-top: 0; m
   body[data-skin="magazine"] .memory-card:nth-child(even) .memory-media-grid,
   body[data-skin="magazine"] .memory-card:nth-child(even) .story-carousel-wrapper { order: 0; }
 }
-==
+/*==
    NÂNG CẤP TOÀN DIỆN BỐ CỤC & PHỤ TRỢ CHO 3 CHẾ ĐỘ:
    1. pastel (Kẹo Ngọt): Sổ tay sticker nghiêng góc + băng dính
    2. botanical (Vườn Xanh): Khung vòm cửa kính + nhánh lá trang trí
@@ -2102,7 +2102,7 @@ body[data-skin="royal"] .memory-card:nth-child(3n + 1) {
 padding: 22px 16px 20px !important;
 }
 }
-==
+/*==
    HIỆU ỨNG TƯƠNG TÁC ĐỘC BẢN KHI RÊ CHUỘT VÀO ẢNH (ĐÃ TỐI ƯU KHÔNG CHE ẢNH)
    ========================================================= */
 
@@ -2317,7 +2317,7 @@ body[data-skin="botanical"] .story-card:hover::after {
   animation: butterflyFloat 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-==
+/*==
    THANH ĐỊNH VỊ DÒNG THỜI GIAN MINI (KÉO DÀI 280PX CHO 13 GIAO DIỆN)
    ========================================================= */
 .mini-timeline-tracker {
