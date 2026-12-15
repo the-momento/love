@@ -1857,19 +1857,19 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
   if (!timelineEl || document.getElementById('skinSwitcherBar')) return;
 
   const skins = [
-    { id: 'minimal', label: '✦ Tạp chí' },
-    { id: 'vibrant', label: '☀ Thanh xuân' },
-    { id: 'polaroid', label: '❏ Polaroid' },
-    { id: 'cinema', label: '🎬 Điện ảnh' },
-    { id: 'pastel', label: '🌸 Kẹo ngọt' },
-    { id: 'newspaper', label: '📰 Nhật báo' },
-    { id: 'sunset', label: '🌅 Hoàng hôn' },
-    { id: 'botanical', label: '🌿 Vườn xanh' },
-    { id: 'royal', label: '👑 Hoàng gia' },
-    { id: 'grid', label: '⊞ Lưới ảnh' },
-    { id: 'gallery', label: '❖ Triển lãm' },
-    { id: 'square', label: '▣ Ảnh vuông' },
-    { id: 'magazine', label: '◈ Tạp chí số' }
+    { id: 'minimal', label: 'Tạp chí' },
+    { id: 'vibrant', label: 'Thanh xuân' },
+    { id: 'polaroid', label: 'Polaroid' },
+    { id: 'cinema', label: 'Điện ảnh' },
+    { id: 'pastel', label: 'Kẹo ngọt' },
+    { id: 'newspaper', label: 'Nhật báo' },
+    { id: 'sunset', label: 'Hoàng hôn' },
+    { id: 'botanical', label: 'Vườn xanh' },
+    { id: 'royal', label: 'Hoàng gia' },
+    { id: 'grid', label: 'Lưới ảnh' },
+    { id: 'gallery', label: 'Triển lãm' },
+    { id: 'square', label: 'Ảnh vuông' },
+    { id: 'magazine', label: 'Tạp chí số' }
 
   ];
 
