@@ -57,7 +57,6 @@ function applyRoomConfig(rawData = {}) {
       else if (currentRoomConfig.tier === 'extended') logoFile = 'logo/biggd.png';
       else logoFile = 'logo/gdnho.png';
     }
-
     document.querySelectorAll("link[rel*='icon']").forEach((el) => el.remove());
     const newFav = document.createElement('link');
     newFav.rel = 'icon';
@@ -66,12 +65,7 @@ function applyRoomConfig(rawData = {}) {
     document.head.appendChild(newFav);
   }
 }
-
-
-
 applyRoomConfig();
-
-
 function createRoomSlug(n1, n2) {
   const clean = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const rand = Math.random().toString(36).substring(2, 6);
@@ -783,9 +777,7 @@ if (roomRef) {
     if (data.adminPin) activeAdminPin = data.adminPin;
     isHighQualityRoom = Boolean(data.highQuality);
     applyRoomConfig(data);
-   if (data.name1) applyCoupleNames(data.name1, data.name2 || 'Me');
-
-
+      if (data.name1) applyCoupleNames(data.name1, data.name2 || '');
     if (data.startDate) { currentStartDateStr = data.startDate; tickLoveCounter(); }
     if (data.musicUrl && data.musicUrl !== currentMusicUrl) {
       currentMusicUrl = data.musicUrl;
