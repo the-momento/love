@@ -2721,7 +2721,7 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
 
     const personalBtn = familyBtn.cloneNode(true);
     personalBtn.setAttribute('data-val', 'personal');
-    personalBtn.textContent = '◈ Bản thân';
+    personalBtn.textContent = 'Bản thân';
     personalBtn.classList.remove('active');
     personalBtn.style.border = '1px solid var(--th-border)';
     personalBtn.style.background = 'var(--th-card)';
