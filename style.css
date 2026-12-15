@@ -3102,3 +3102,51 @@ body[data-skin="magazine"] .memories-title {
   text-transform: uppercase;
   letter-spacing: 1px;
 }
+/* ==========================================================================
+   ANIMATION MỞ CỬA SỔ KHỞI TẠO & CHUYỂN ĐỔI THẺ MƯỢT MÀ
+   ========================================================================== */
+
+/* 1. Nền tối mờ dần êm ái khi mở/đóng hộp thoại */
+body.is-landing-home .modal-backdrop {
+  opacity: 0;
+  transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.is-landing-home .modal-backdrop.open {
+  opacity: 1 !important;
+}
+
+/* 2. Cửa sổ khởi tạo trồi nhẹ từ dưới lên và rõ dần không bị giật */
+body.is-landing-home .setup-modal-box {
+  opacity: 0;
+  transform: translateY(22px) scale(0.96) !important;
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, opacity;
+}
+
+body.is-landing-home .modal-backdrop.open .setup-modal-box {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* 3. Chuyển màu nút thẻ chính & nhánh con đồng điệu */
+body.is-landing-home #purposePicker .purpose-opt,
+body.is-landing-home #familySubPicker .fam-sub-opt {
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* 4. Nhịp lướt nhẹ cho khung nhánh con & form khi bấm đổi thẻ */
+.setup-tab-smooth {
+  animation: setupTabGlide 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes setupTabGlide {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
