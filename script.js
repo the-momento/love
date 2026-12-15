@@ -249,6 +249,14 @@ function updateSetupFormByMode() {
   const famBox = document.getElementById('familySubPicker');
 
   famBox.style.display = (val === 'family') ? 'grid' : 'none';
+    const setupForm = document.getElementById('setupCoupleForm');
+  [famBox, setupForm].forEach((el) => {
+    if (!el || el.style.display === 'none') return;
+    el.classList.remove('setup-tab-smooth');
+    void el.offsetWidth;
+    el.classList.add('setup-tab-smooth');
+  });
+
 
   if (val === 'family') {
     if (tierVal === 'baby') {
