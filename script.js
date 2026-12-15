@@ -215,19 +215,19 @@ const setupBox = document.createElement('div');
 setupBox.className = 'modal-box setup-modal-box';
 setupBox.innerHTML =
   '<div class="modal-header" style="justify-content:center;position:relative;margin-bottom:2px;">' +
-    '<h3 style="font-size:20px;color:var(--th-accent);" id="setupModalTitle">Khởi tạo kỷ niệm ♥</h3>' +
+    '<h3 style="font-size:20px;color:var(--th-accent);" id="setupModalTitle">Khởi tạo kỷ niệm</h3>' +
    '<button type="button" class="modal-close" id="closeSetupBtn" style="position:absolute;right:-4px;top:-4px;" aria-label="Đóng">&times;</button>' +
   '</div>' +
   '<p class="setup-subtitle" id="setupModalSub">Chọn mục đích không gian lưu trữ của bạn:</p>' +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;" id="purposePicker">' +
-    '<button type="button" class="purpose-opt active" data-val="love" style="padding:8px 4px;border-radius:10px;border:1.5px solid var(--th-accent);background:var(--th-soft);color:var(--th-accent);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">♥ Tình yêu</button>' +
-    '<button type="button" class="purpose-opt" data-val="friends" style="padding:8px 4px;border-radius:10px;border:1px solid var(--th-border);background:var(--th-card);color:var(--th-text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">✦ Bạn bè</button>' +
-    '<button type="button" class="purpose-opt" data-val="family" style="padding:8px 4px;border-radius:10px;border:1px solid var(--th-border);background:var(--th-card);color:var(--th-text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">⌂ Gia đình</button>' +
+    '<button type="button" class="purpose-opt active" data-val="love" style="padding:8px 4px;border-radius:10px;border:1.5px solid var(--th-accent);background:var(--th-soft);color:var(--th-accent);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">Tình yêu</button>' +
+    '<button type="button" class="purpose-opt" data-val="friends" style="padding:8px 4px;border-radius:10px;border:1px solid var(--th-border);background:var(--th-card);color:var(--th-text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">Bạn bè</button>' +
+    '<button type="button" class="purpose-opt" data-val="family" style="padding:8px 4px;border-radius:10px;border:1px solid var(--th-border);background:var(--th-card);color:var(--th-text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;">Gia đình</button>' +
   '</div>' +
   '<div id="familySubPicker" style="display:none;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:14px;padding:6px;border-radius:10px;background:var(--th-soft);border:1px dashed var(--th-border);">' +
-    '<button type="button" class="fam-sub-opt active" data-tier="married" style="padding:6px 4px;border-radius:8px;border:1.5px solid var(--th-accent);background:var(--th-card);color:var(--th-accent);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">⌂ Tổ ấm nhỏ</button>' +
-    '<button type="button" class="fam-sub-opt" data-tier="baby" style="padding:6px 4px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--th-text);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">🍼 Nhật ký Bé</button>' +
-    '<button type="button" class="fam-sub-opt" data-tier="extended" style="padding:6px 4px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--th-text);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">❖ Đại gia đình</button>' +
+    '<button type="button" class="fam-sub-opt active" data-tier="married" style="padding:6px 4px;border-radius:8px;border:1.5px solid var(--th-accent);background:var(--th-card);color:var(--th-accent);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">Tổ ấm nhỏ</button>' +
+    '<button type="button" class="fam-sub-opt" data-tier="baby" style="padding:6px 4px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--th-text);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">Nhật ký Bé</button>' +
+    '<button type="button" class="fam-sub-opt" data-tier="extended" style="padding:6px 4px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--th-text);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;">Đại gia đình</button>' +
   '</div>' +
   '<form id="setupCoupleForm">' +
     '<div class="form-group"><label id="setupLabel1">Tên của bạn</label><input type="text" id="setupName1" placeholder="Ví dụ: Minh Anh" required /></div>' +
@@ -252,24 +252,24 @@ function updateSetupFormByMode() {
 
   if (val === 'family') {
     if (tierVal === 'baby') {
-      title.textContent = 'Khởi tạo Nhật ký của Bé 🍼';
+      title.textContent = 'Khởi tạo Nhật ký của Bé';
       l1.textContent = 'Tên Bé (hoặc Biệt danh)'; i1.placeholder = 'Ví dụ: Bé Bắp (Minh Khôi)';
       l2.textContent = 'Bố Mẹ / Gia đình'; i2.placeholder = 'Ví dụ: Bố Nam & Mẹ Lan';
     } else if (tierVal === 'extended') {
-      title.textContent = 'Khởi tạo Đại gia đình ❖';
+      title.textContent = 'Khởi tạo Đại gia đình';
       l1.textContent = 'Tên Gia đình / Dòng họ'; i1.placeholder = 'Ví dụ: Đại Gia Đình Nội Ngoại';
       l2.textContent = 'Thế hệ / Kỷ niệm'; i2.placeholder = 'Ví dụ: Sum Họp Yêu Thương';
     } else {
-      title.textContent = 'Khởi tạo Tổ ấm Gia đình ⌂';
+      title.textContent = 'Khởi tạo Tổ ấm Gia đình';
       l1.textContent = 'Tên Chồng / Bố'; i1.placeholder = 'Ví dụ: Gia Đình Hoàng Nam';
       l2.textContent = 'Tên Vợ / Tổ ấm'; i2.placeholder = 'Ví dụ: Tổ Ấm Minh Anh';
     }
   } else if (val === 'friends') {
-    title.textContent = 'Khởi tạo góc Bạn bè ✦';
+    title.textContent = 'Khởi tạo góc Bạn bè';
     l1.textContent = 'Tên nhóm / Hội bạn'; i1.placeholder = 'Ví dụ: Hội Bạn Thân 12A1';
     l2.textContent = 'Niên khóa / Kỷ niệm'; i2.placeholder = 'Ví dụ: Thanh Xuân 2026';
   } else {
-    title.textContent = 'Khởi tạo kỷ niệm ♥';
+    title.textContent = 'Khởi tạo kỷ niệm';
     l1.textContent = 'Tên của bạn'; i1.placeholder = 'Ví dụ: Minh Anh';
     l2.textContent = 'Tên người ấy'; i2.placeholder = 'Ví dụ: Hoàng Nam';
   }
