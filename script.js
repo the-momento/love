@@ -1668,15 +1668,16 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
   ];
 
 
-  const widget = document.createElement('div');
+   const widget = document.createElement('div');
   widget.className = 'theme-widget';
   widget.innerHTML = [
     '<div class="theme-panel" id="themePanel">',
       '<div class="theme-panel-header">Chọn bảng màu trang web</div>',
       '<div class="theme-swatches" id="themeSwatches"></div>',
-      '<div class="theme-name-label" id="themeNameLabel">Đất nung ấm áp</div>',
+      '<div class="theme-name-label" id="themeNameLabel">Màu mặc định theo giao diện</div>',
+      '<button type="button" id="resetDefaultThemeBtn" style="margin:8px auto 2px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--th-accent);background:var(--th-soft);color:var(--th-accent);font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s ease;">↺ Màu mặc định</button>',
     '</div>',
-    '<button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Đổi màu giao diện">🎨</button>'
+    '<button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Đổi màu giao diện"></button>'
   ].join('');
   document.body.appendChild(widget);
 
@@ -1684,14 +1685,33 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
   const toggleBtn = document.getElementById('themeToggleBtn');
   const swatchesBox = document.getElementById('themeSwatches');
   const nameLabel = document.getElementById('themeNameLabel');
+  const defaultBtn = document.getElementById('resetDefaultThemeBtn');
+
+  function updateDefaultBtnState(isDefault) {
+    if (!defaultBtn) return;
+    defaultBtn.style.background = isDefault ? 'var(--th-accent)' : 'var(--th-soft)';
+    defaultBtn.style.color = isDefault ? '#ffffff' : 'var(--th-accent)';
+    defaultBtn.style.borderColor = isDefault ? 'var(--th-accent)' : 'var(--th-border)';
+  }
 
   function applyTheme(themeId) {
+    const colorKeys = ['--th-bg', '--th-surface', '--th-card-top', '--th-card-bot', '--th-text', '--th-muted', '--th-accent', '--th-border'];
+    if (!themeId || themeId === 'default') {
+      colorKeys.forEach((k) => document.documentElement.style.removeProperty(k));
+      nameLabel.textContent = 'Màu mặc định theo giao diện';
+      localStorage.setItem('memories_theme_id', 'default');
+      swatchesBox.querySelectorAll('.theme-swatch').forEach((btn) => btn.classList.remove('active'));
+      updateDefaultBtnState(true);
+      return;
+    }
     const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
     Object.entries(theme.vars).forEach(([key, val]) => document.documentElement.style.setProperty(key, val));
     nameLabel.textContent = theme.name;
     localStorage.setItem('memories_theme_id', theme.id);
     swatchesBox.querySelectorAll('.theme-swatch').forEach((btn) => btn.classList.toggle('active', btn.dataset.id === theme.id));
+    updateDefaultBtnState(false);
   }
+  window.__resetToDefaultThemeColor = () => applyTheme('default');
 
   THEMES.forEach((t) => {
     const btn = document.createElement('button');
@@ -1701,10 +1721,15 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
     swatchesBox.appendChild(btn);
   });
 
+  if (defaultBtn) {
+    defaultBtn.addEventListener('click', () => applyTheme('default'));
+  }
+
   toggleBtn.addEventListener('click', (e) => { e.stopPropagation(); panel.classList.toggle('open'); });
   document.addEventListener('click', (e) => { if (!widget.contains(e.target)) panel.classList.remove('open'); });
-  applyTheme(localStorage.getItem('memories_theme_id') || 'warm-terracotta');
+  applyTheme(localStorage.getItem('memories_theme_id') || 'default');
 })();
+
 // === 7. HIỆU ỨNG HẠT SÁNG & CÁNH HOA BAY LỮNG LỜ SIÊU NHẸ ===
 (function initAmbientParticles() {
   const canvas = document.createElement('canvas');
@@ -2609,15 +2634,24 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
     updateMusicLabel();
     updateParticleLabel();
 
-    const skinsSlot = document.getElementById('menuSkinsSlot');
+        const skinsSlot = document.getElementById('menuSkinsSlot');
     const skinsSec = document.getElementById('menuSkinsSection');
     const oldSkinBar = document.querySelector('.skin-switcher-bar');
+    if (oldSkinBar && !oldSkinBar.dataset.resetColorBound) {
+      oldSkinBar.dataset.resetColorBound = '1';
+      oldSkinBar.addEventListener('click', (e) => {
+        if (e.target.closest('button') && typeof window.__resetToDefaultThemeColor === 'function') {
+          window.__resetToDefaultThemeColor();
+        }
+      });
+    }
     if (oldSkinBar && skinsSlot && !skinsSlot.contains(oldSkinBar)) {
       skinsSlot.appendChild(oldSkinBar);
     }
     if (skinsSec) {
       skinsSec.style.display = (oldSkinBar && oldSkinBar.children.length > 0) ? 'block' : 'none';
     }
+
 
     const colorsSlot = document.getElementById('menuColorsSlot');
     const themePanel = document.getElementById('themePanel');
