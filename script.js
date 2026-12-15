@@ -1941,13 +1941,20 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
     const bd = getSetupBackdrop();
     if (!bd) return;
     if (visible) {
-      bd.classList.add('open');
       bd.style.display = 'flex';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bd.classList.add('open');
+        });
+      });
     } else {
       bd.classList.remove('open');
-      bd.style.display = 'none';
+      setTimeout(() => {
+        if (!bd.classList.contains('open')) bd.style.display = 'none';
+      }, 380);
     }
   }
+
 
   /* 1. Ẩn hộp thoại lúc mới mở trang chủ để hiện Trang bìa Vintage Classic */
   setSetupVisible(false);
