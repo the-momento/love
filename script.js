@@ -216,7 +216,7 @@ setupBox.className = 'modal-box setup-modal-box';
 setupBox.innerHTML =
   '<div class="modal-header" style="justify-content:center;position:relative;margin-bottom:2px;">' +
     '<h3 style="font-size:20px;color:var(--th-accent);" id="setupModalTitle">Khởi tạo kỷ niệm ♥</h3>' +
-    '<button type="button" class="modal-close" id="closeSetupBtn" style="position:absolute;right:0;">X</button>' +
+    '<button type="button" class="modal-close" id="closeSetupBtn" aria-label="Đóng">&times;</button>' +
   '</div>' +
   '<p class="setup-subtitle" id="setupModalSub">Chọn mục đích không gian lưu trữ của bạn:</p>' +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;" id="purposePicker">' +
