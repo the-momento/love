@@ -1857,7 +1857,7 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
   if (!timelineEl || document.getElementById('skinSwitcherBar')) return;
 
   const skins = [
-    { id: 'minimal', label: 'Tạp chí' },
+    { id: 'minimal', label: 'Tối giản' },
     { id: 'vibrant', label: 'Thanh xuân' },
     { id: 'polaroid', label: 'Polaroid' },
     { id: 'cinema', label: 'Điện ảnh' },
