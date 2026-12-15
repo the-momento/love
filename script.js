@@ -1940,6 +1940,7 @@ new MutationObserver(syncFriendPostUI).observe(backdrop, { attributes: true, att
       const d = doc.data();
       window.allowAllSkins = d.allowAllSkins !== false;
       syncSkinButtons(d.skin || 'minimal');
+      if (typeof applyRootVarsToBody === 'function') applyRootVarsToBody();
     });
   } else {
     setTimeout(() => syncSkinButtons(document.body.getAttribute('data-skin')), 600);
