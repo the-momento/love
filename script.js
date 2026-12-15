@@ -3047,11 +3047,4 @@ if (targetAnchor && targetAnchor.parentNode === modalForm) {
 
   }
 
-  setInterval(injectEditTitlesInMenu, 600);
-})();
-function triggerSmoothTab(element) {
-  if (!element) return;
-  element.classList.remove('tab-fade-in');
-  void element.offsetWidth; // Ép trình duyệt khởi động lại nhịp chuyển động
-  element.classList.add('tab-fade-in');
-}
+ 
